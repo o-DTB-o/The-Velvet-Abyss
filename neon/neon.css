@@ -1,0 +1,102 @@
+/* Neon edition. The browser chrome, arcade and log use three distinct palettes. */
+:root{--neon-ink:#070619;--neon-blue:#160b65;--neon-pink:#ff67df;--neon-mint:#8afcd6;--neon-gold:#ffdb91;--neon-rim:#7761a5}
+html,body{background:#03020b}
+#app{max-width:1530px;margin:auto;border:3px ridge #c4bad4;background:#09091d}
+#neon-title{display:flex;justify-content:space-between;gap:8px;align-items:center;background:linear-gradient(90deg,#10075b 10%,#321c87);padding:4px 8px;color:#fff;font:bold 12px Tahoma,sans-serif;min-height:22px}
+#neon-title span:last-child{color:#cec5f4;white-space:nowrap;font-size:10px}
+#menubar,#urlbar{background:#d3cedd;color:#201634;border-bottom:1px solid #898199}
+#menubar{display:flex;flex-wrap:wrap;gap:6px;padding:3px 6px}
+#menubar>span{margin:0;padding:0 3px}
+#menubar>span:last-child{margin-left:auto!important;display:flex;gap:7px;white-space:nowrap}
+#urlbar span{background:#f4effb;color:#1d1631;font:12px Consolas,monospace}
+#hud{border-bottom:1px solid #694e93;background:#09071f}
+.va-hud-chip{background:#110e2a;border:1px solid #755aa4;color:#fff5ed}
+.va-hud-chip b{color:#ffe1a2}
+#va-bookmarks{background:#140c33;color:#eee0ff;border-block:1px solid #9383be}
+#va-bookmarks .va-book-group b{color:#ffcdea}
+#va-bookmarks button{background:#201642;color:#eee4ff;border:1px solid #775ea3}
+#screen #view .va-nav{order:10;display:flex;flex-direction:row;position:static;overflow:auto;max-height:none;min-height:36px;gap:4px;padding:4px 7px;background:#c4bcd4;border-block:2px groove #f0e9fd}
+#screen #view .va-nav button{flex:none;color:#180d39;background:#e6ddef;border:2px outset #ecdfed;padding:3px 7px;min-height:25px;font:600 11px Tahoma,sans-serif}
+#screen #view .va-nav button.on,#screen #view .va-nav button:hover:enabled{background:#4a246e;border-color:#b18ad0;color:white}
+#screen #view:has(>.va-nav):has(.va-stage[data-g]){display:flex;flex-direction:column;align-items:stretch}
+#screen #view .va-layout{background:#0a0620;gap:7px;padding:7px;grid-template-columns:minmax(0,1fr) minmax(198px,24%)}
+#view .va-stage,#view .va-wire{border:2px ridge #b6a4d5;background:#0e0822}
+#view .va-stage>h3,#view .va-wire>h3{background:linear-gradient(90deg,#180766,#352589);border:1px solid #b6abd1;color:#fff;font:bold 12px Tahoma,sans-serif;padding:4px 6px}
+#view .va-wire>h3 span{font:10px Tahoma,sans-serif;color:#e5dbff}
+#view .va-wire #log{color:#aefcdf;background:#050f16;border:1px inset #806bac;font:12px/1.55 'Courier New',monospace;padding:6px;min-height:100px}
+#view .va-wire .va-log-label{color:#eacdfa}#view .va-wire .v14-contract{background:#180e32}
+#view .va-stage .va-lobby{justify-content:flex-start;gap:7px}
+#view .va-lobby-hero,#view .va-entry-top{
+ position:relative;isolation:isolate;min-height:160px;border:2px ridge #ac86c3;
+ background-image:linear-gradient(90deg,#14052514,#1203244a 48%,#0a061d25),var(--neon-hero,var(--va-art));
+ background-size:cover;background-position:center 50%;overflow:hidden
+}
+#view .va-entry-top{min-height:245px;align-items:center}
+#view .va-lobby-hero{display:grid;align-content:center;justify-items:center;padding:18px 8px}
+#view .va-wordmark,#view #logo strong{color:#ffe1fb;font:italic 800 clamp(32px,6vw,79px)/.91 Georgia,serif;letter-spacing:-.045em;text-shadow:0 2px #8f1d73,0 0 8px #ff3dc7,0 0 27px #f30cab}
+#view .va-lobby-hero p{color:#fff5f9;background:#0b051caa;padding:3px 12px;text-shadow:0 1px #000;margin:9px 0 0}
+#view .va-eyebrow{color:#ffd3f1}
+#view .va-lobby .va-game-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#view .va-tile{border:2px ridge #b18bd3;background-color:#100c26;text-align:center;min-height:87px}
+#view .va-tile:hover:enabled{border-color:#ffd3fa;box-shadow:inset 0 0 17px #f132bf67,0 0 9px #ed48c288}
+#view .va-tile strong{color:#ffdfab;font-size:clamp(11px,1.2vw,15px)}
+#view .va-tile small{color:#e4e0fa;font-size:10px}
+#view .va-tile.va-sicbo{background:linear-gradient(#25144522,#0c071eea),repeating-linear-gradient(135deg,#382058 0 4px,#211039 4px 8px)}
+#view .va-tile.va-baccarat{background:linear-gradient(#31203733,#0c071eea),repeating-linear-gradient(135deg,#64214f 0 4px,#261134 4px 8px)}
+#view .v10-banner,#view .va-slot-banner,#view .satin-table header,.neon-gamehead{
+ text-align:center;border:1px solid #bb81c1;min-height:56px;padding:6px;background:linear-gradient(90deg,#13051c55,#10051bed 39%,#10051beb 63%,#13051c55),var(--neon-hero,var(--va-art)) center 37%/cover
+}
+#view .v10-banner h2,#view .satin-table h2,#view .va-slot-banner strong,.neon-gamehead b{display:block;color:#ffd3f5;font:italic 800 clamp(22px,4vw,45px)/1 Georgia,serif;letter-spacing:.025em;text-shadow:0 0 5px #f24fcb,0 0 16px #eb21b5}
+.neon-gamehead small,#view .v10-banner small,#view .satin-table header small,#view .va-slot-banner small{color:#ffcd96;font:700 10px/1.3 'Courier New',monospace;letter-spacing:.12em}
+#view .v10-banner{text-align:left;align-items:center}
+#view .va-slot-display{background:#0a051a;border:1px solid #ac5eb6;gap:6px;box-shadow:inset 0 0 18px #ba23884a}
+#view .va-slot-display aside,#view .v10-panel,#view .v13-motion-status{background:#100b27;border-color:#956cbd;color:#f3e4fe}
+#view .v10-playfield{background:radial-gradient(ellipse at 50% 100%,#242052,#070822 65%);border-color:#7262ac}
+#view .va-felt{background:radial-gradient(ellipse,#18574f,#093b32 63%,#03181d);border:4px ridge #d2a477}
+#view .satin-felt{background:repeating-linear-gradient(30deg,#151d42 0 3px,#181e48 3px 6px);border:4px ridge #be87bd;min-height:145px}
+#view .satin-table{background:#100920}
+#view .v10-controls,#view .pctl{border-color:#866bb5;background:#150d2b}
+#view button.play,#view .v10-controls button.play{color:#fff;background:linear-gradient(#ab267f,#561448 55%,#8e206f);border:1px solid #f98ee6;box-shadow:inset 0 0 5px #ff92e6,0 0 8px #d627ab66;min-height:32px}
+#view button.play:disabled{filter:saturate(.5);opacity:.62}
+#view .va-runlinks button{background:#1b1037;color:#fff1e9;border:1px solid #ac7ed3}
+.neon-credit{font:600 11px 'Courier New',monospace;color:#dabdfa}
+#view .neon-menu-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:12px 8px}
+#view .neon-menu-actions button{min-width:115px}
+#view .neon-entry-sub{text-align:center;color:#afffdf;background:#08091e;padding:8px}
+#view .neon-entry{margin:auto;width:min(100%,980px);padding:12px}
+#view .neon-entry .va-entry-top{display:grid;grid-template-columns:1fr;min-height:clamp(205px,43vh,370px)}
+#view .neon-entry #logo{text-align:center}
+#view .neon-entry #logo small{color:#ffdda6}
+#view .neon-entry #logo strong{font-size:clamp(44px,9vw,110px)}
+@media(max-width:920px){#view .va-lobby .va-game-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){
+ #screen #view .va-layout{display:flex;flex-direction:column;padding:4px}
+ #screen #view .va-nav{position:sticky;bottom:0;z-index:5;justify-content:flex-start;flex-wrap:nowrap}
+ #screen #view .va-nav button{min-height:34px}
+ #view .va-lobby .va-game-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #view .va-lobby-hero{min-height:124px}
+ #view .va-wire{max-height:none;min-height:220px}
+ #view .v10-banner,#view .va-slot-banner{min-height:44px}
+ #view .va-entry-top{min-height:190px}
+ #view .va-tile{min-height:74px}
+}
+@media(prefers-reduced-motion:reduce){#view .va-tile,#view button{transition:none}}
+#view .va-entry-top{background-position:center 33%}
+#view .va-lobby-hero{background-position:center 37%}
+#view .va-lobby-hero .va-wordmark{max-width:70%;text-align:center}
+#view .va-slot-banner[data-mode=free] strong,#view .va-slot-banner[data-mode=wheel] strong{color:#ffe3a4;text-shadow:0 0 6px #e96420,0 0 17px #f917aa}
+#view .va-slot-banner[data-mode=free],#view .va-slot-banner[data-mode=wheel]{border-color:#ffb366;box-shadow:inset 0 0 12px #fb64764a}
+#screen .neon-log-popup{font:12px/1.5 monospace;text-align:left;max-height:42vh;overflow:auto}
+.neon-nav-divider{border-left:1px solid #7b6d94;margin-inline:3px}
+#view .va-lobby .v14-contract{background:#130b2a;border-color:#9270b1}
+#view .neon-entry .neon-menu-actions button:first-child{background:linear-gradient(#9d237e,#4b114a);color:#fff4fb;border:1px solid #ff99e9;box-shadow:0 0 8px #ff49cd77}
+#view .va-slot-display canvas{border:2px ridge #ef9add;box-shadow:0 0 10px #f040a95a}
+#view .va-tile strong{text-shadow:0 1px #000,0 0 5px #cc2c9d}
+#view .va-felt .va-card,#view .v10-bigcard{box-shadow:2px 3px #060c1a,0 0 8px #efb3b844}
+#view .va-ice{border:2px ridge #8dbafa;box-shadow:inset 0 0 7px #5bbdff99}
+#view .satin-choices button[aria-pressed=true]{background:#ff80c8;color:#201029;border-color:#f9cbef}
+@media(max-width:650px){
+ #menubar>span:nth-child(-n+6){display:none}
+ #view .va-lobby-hero .va-wordmark{max-width:75%}
+ #view .va-slot-display canvas{max-width:100%;object-fit:contain}
+}
