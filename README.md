@@ -1,5 +1,12 @@
 # The Velvet Abyss
-## Game Overview & Current Features — First Iteration
+
+**Current approved build** — V14 Countermeasure Protocol. Open `The Velvet Abyss.html` directly in a browser to play with fictional chips. V14 includes a 5 × 5 slot grid with 25 paylines, win-line inspection, Countermeasure contracts, and game-over popup cleanup.
+
+See [Development workspace and release workflow](dev-workspace/README.md) for build publishing and the Site source.
+
+## First Iteration notes
+
+The following overview documents the earlier build.
 
 ### 1. Game Overview
 
