@@ -27,5 +27,14 @@ source = source.replace('</head>', '<style>\n' + css + '\n</style>\n</head>', 1)
 source = source.replace('<div id="app">', '<div id="app">\n<div id="neon-title"><strong>The Velvet Abyss</strong><span aria-hidden="true">MIRAGE NAVIGATOR</span></div>', 1)
 boot = 'newRun(); S = null; render();'
 assert source.count(boot) == 1
+# The Neon hero already has its own artwork. Drop the inherited Satin Wire
+# marquee and the two presentation wrappers that insert it.
+marquee = '// Pixel marquee drawn once per lobby render.'
+assert source.count(marquee) == 1
+marquee_start = source.index(marquee)
+boot_start = source.index(boot)
+assert marquee_start < boot_start
+source = source[:marquee_start] + source[boot_start:]
+source = re.sub(r'^#view \.satin-sign\{[^\n]*\}\n', '', source, count=1, flags=re.M)
 source = source.replace(boot, script + '\n' + boot)
 (here / 'Velvet-Abyss-Neon-Edition.html').write_text(source)
