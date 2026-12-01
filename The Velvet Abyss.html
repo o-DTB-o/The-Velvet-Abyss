@@ -26,7 +26,7 @@ version blocks: the order is part of how the game is assembled.
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>The Velvet Abyss</title>
+  <title>The Velvet Abyss · The Satin Wire</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <!-- 02. CSS styles: layout, themes, game pieces, and animations -->
   <style>
@@ -1271,14 +1271,59 @@ button.bg{background:linear-gradient(#175c3d,#08301e);border:2px outset #53bc84;
 @media(min-width:1051px) and (max-height:850px){.va-stage[data-g=slots] .va-slot-banner{padding:2px;min-height:46px}.va-stage[data-g=slots] .va-slot-banner strong{font-size:27px}.va-slot-display{grid-template-columns:minmax(130px,1fr) minmax(230px,1.35fr) minmax(130px,1fr)!important;gap:4px}.va-slot-display aside{max-height:224px;padding:4px;overflow:auto;font-size:10px}.va-slot-display aside p{margin:3px 0}.va-slot-display aside:after{max-height:49px!important}.va-slot-display canvas{max-height:29vh!important}.va-slot-game{gap:4px!important;padding:4px!important}.va-slot-game>.pctl{padding:2px!important;margin:0!important;gap:4px!important}.va-slot-game>.pctl button{padding:5px 8px!important;min-height:30px}.va-slot-game #sst{font-size:11px}.va-stage[data-g=slots] .v14-console{margin:0}.va-stage[data-g=slots] .v14-console>div{padding:2px 4px}.va-stage[data-g=slots] .v13-motion-status{min-height:18px;padding:2px}.va-stage[data-g=slots] .v14-lines{padding:2px}.va-wire #va-ledger{font-size:10px;line-height:1.25;padding:5px}.va-wire .v11-info{font-size:10px;padding:4px}.va-wire .v14-contract{font-size:10px}.va-wire #log{min-height:65px}.va-wire .va-wire-actions button{padding:3px 4px;font-size:11px}}
 
 </style>
-</head>
+<style>
+/* V15 • After-hours chrome. The browser frame encloses a dark club directory.
+   Shared materials tie the existing canvas games to the new card and dice tables. */
+:root{--satin-ink:#071619;--satin-ivory:#fff0d2;--satin-coral:#ff796c;--satin-plum:#331b36}
+#menubar,#urlbar{background:#c6bfb3;color:#16191a}
+#view .va-nav{background:var(--satin-ink);border:1px solid #678783;padding:6px;gap:3px}
+#view .va-nav button{font:600 12px/1.2 "Courier New",monospace;color:#e2cbc6;background:#102427;border:1px solid #45605d;text-align:left;padding:7px}
+#view .va-nav button:hover,#view .va-nav button.on{background:var(--satin-coral);color:#201217}
+#view .va-layout{background:repeating-linear-gradient(90deg,#231423 0 4px,#190f1c 4px 8px)}
+#view .va-stage>h3,#view .va-wire>h3{background:linear-gradient(90deg,#154441,#2c1930);color:var(--satin-ivory);letter-spacing:.07em}
+#view .va-lobby-hero,.va-entry-top{border:3px double #b89976;background:linear-gradient(90deg,#171020de,#25152c66,#161125d9),var(--va-art) center 45%/cover}
+#view .va-wordmark,#menu #logo strong{font-family:Georgia,serif;font-style:italic;color:#ffe1ba;text-shadow:2px 2px #942f58,4px 4px #221520}
+#view .v10-banner,.va-slot-banner{border-block:3px double #af907a}
+#view .v10-banner h2,.satin-table h2{font-family:Georgia,serif;font-style:italic;letter-spacing:-.04em;color:var(--satin-ivory)}
+#view .va-tile{border:2px ridge #947c84;text-align:left}
+#view .va-tile.va-sicbo{background:repeating-linear-gradient(135deg,#1f4342 0 5px,#1b3838 5px 10px)}
+#view .va-tile.va-baccarat{background:repeating-linear-gradient(135deg,#553045 0 5px,#472536 5px 10px)}
+#view .va-tile.va-sicbo span,#view .va-tile.va-baccarat span{font:36px Georgia;color:#ffd6bd}
+#view .satin-table{display:grid;gap:8px;align-content:start;padding:12px;color:#f8e9d7;background:#101d20;font:14px/1.4 Tahoma,sans-serif}
+.satin-table header{border-block:3px double #9e8176;background:#331c32;padding:9px 14px}
+.satin-table header small,.satin-felt small{font:700 11px "Courier New";letter-spacing:.12em;color:#ffbd9d}
+.satin-table h2{margin:0;font-size:clamp(24px,4vw,42px)}
+.satin-felt{display:flex;align-items:center;justify-content:space-evenly;gap:6px;flex-wrap:wrap;min-height:145px;padding:16px 4px;border:5px ridge #887064;border-radius:8px 8px 38px 38px;background:repeating-linear-gradient(60deg,#173737 0 2px,#193a39 2px 4px);box-shadow:inset 0 0 28px #071b1e}
+.satin-hand,.satin-choices{display:flex;gap:5px;justify-content:center;flex-wrap:wrap}
+.satin-piece,.satin-back{display:inline-grid;place-items:center;border:2px ridge #cfae96;box-shadow:3px 4px #081e21}
+.satin-die{font:clamp(38px,6vw,70px)/1 Georgia;background:#ffe2bb;color:#712f49;border-radius:7px}
+.satin-card,.satin-back{min-width:34px;height:58px;padding:3px 5px;background:#fff0d2;color:#162b32;font:bold 22px Georgia}
+.satin-card small{color:inherit;font-size:19px}.satin-card.suit-1,.satin-card.suit-3{color:#982f45}
+.satin-back{background:repeating-linear-gradient(45deg,#4b2440 0 3px,#713b53 3px 5px);color:#ffe4ac}
+.satin-choices button[aria-pressed=true]{background:#ff977e;color:#251a21;box-shadow:inset 0 0 0 2px #713b53}
+.satin-table details{padding:7px;color:#eedaca}.satin-table summary{cursor:pointer;color:#ffbea3}
+#view .satin-sign{display:block;width:100%;height:54px;image-rendering:pixelated;background:#141a22}
+@media(min-width:1000px){
+ #view:has(>.va-nav):has(.va-stage[data-g]){display:grid;grid-template-columns:150px minmax(0,1fr);align-items:start}
+ #view:has(.va-stage[data-g])>.va-nav{display:flex;flex-direction:column;position:sticky;top:0;max-height:100%;overflow:auto}
+ #view .va-layout{min-width:0;width:100%}
+}
+@media(max-width:999px){#view .va-nav{flex-wrap:nowrap;overflow-x:auto;max-width:100%}#view .va-nav button{flex:none}}
+</style>
+<style>
+.satin-dome{width:58px;height:58px;display:grid;place-items:center;perspective:210px}
+.satin-cube{width:42px;height:42px;position:relative;transform-style:preserve-3d;transform:rotateX(-12deg) rotateY(15deg) var(--result)}
+.satin-cube .face{position:absolute;inset:0;display:grid;place-items:center;border:1px solid #f7c3aa;border-radius:5px;background:#efa68d;color:#532339;backface-visibility:hidden;font:40px/1 Georgia}
+.satin-cube .f0{transform:translateZ(21px)}.satin-cube .f1{transform:rotateY(90deg) translateZ(21px)}.satin-cube .f2{transform:rotateX(90deg) translateZ(21px)}.satin-cube .f3{transform:rotateX(-90deg) translateZ(21px)}.satin-cube .f4{transform:rotateY(-90deg) translateZ(21px)}.satin-cube .f5{transform:rotateY(180deg) translateZ(21px)}
+@media(prefers-reduced-motion:no-preference){.satin-dealt .satin-cube{animation:satin-roll .65s ease-out}@keyframes satin-roll{from{transform:translateY(-18px) rotateX(280deg) rotateY(195deg) var(--result)}to{transform:rotateX(-12deg) rotateY(15deg) var(--result)}}}
+</style></head>
 <body>
   <!-- 03. HTML shell: browser chrome, HUD, main view, and effects overlay -->
   <div id="app">
   <!-- The app is the outer frame containing all game screens. -->
 
     <!-- Retro menu bar and the three sound/display toggles -->
-    <div id="menubar"><span>File</span><span>Edit</span><span>View</span><span>Insert</span><span>Bookmarkits</span><span>Tools</span><span>Help</span><span style="margin-left:12px"><label><input type="checkbox" id="scan" checked> CRT</label> <label><input type="checkbox" id="snd" checked> SFX</label> <label><input type="checkbox" id="chip"> CHIPTUNE</label></span><b><i>_</i><i>□</i><i>X</i></b></div>
+    <div id="menubar"><span>File</span><span>Edit</span><span>View</span><span>Insert</span><span>Bookmarks</span><span>Tools</span><span>Help</span><span style="margin-left:12px"><label><input type="checkbox" id="scan" checked> CRT</label> <label><input type="checkbox" id="snd" checked> SFX</label> <label><input type="checkbox" id="chip"> CHIPTUNE</label></span><b><i>_</i><i>□</i><i>X</i></b></div>
 
     <!-- Address bar: its buttons return to the game menu. -->
     <div id="urlbar"><button onclick="go('menu')">◀</button><button onclick="go('menu')">⌂</button><span id="url">https://velvet.abyss.com</span></div>
@@ -2375,6 +2420,172 @@ const v14Lobby=vaLobby;vaLobby=function(){return v14Lobby().replace('<div class=
 // Replace blocking native victory alert with a consistent run report, also used on failure.
 winGame=function(){vaStopAuto();v14ClearWindows();S.over=1;view='over';render();};
 const v14Render=render;render=function(...args){const r=v14Render.apply(this,args);if(view==='over'&&S){const won=S.floor>=8, best=VA_history.reduce((a,q)=>Math.max(a,q.net||0),0);$('#view').innerHTML=`<div class="v14-run-end ${won?'success':''}"><div class="va-eyebrow">VELVET ABYSS // CONNECTION REPORT</div><h2>${won?'SYSTEM RECLAIMED':'CONNECTION TERMINATED'}</h2><p>${won?'Eight firewalls cleared. Your machine is yours again.':'The Syndicate closed your connection. Reboot and try a different route.'}</p><div class="v14-console"><div><small>FIREWALLS CLEARED</small><strong>${Math.min(S.floor,8)} / 8</strong></div><div><small>RANSOM PAID</small><strong>${fmt(S.v11Paid||0)}</strong></div><div><small>FINAL BANKROLL</small><strong>${fmt(S.bank)}</strong></div><div><small>WAGERS</small><strong>${S.played||0}</strong></div><div><small>TOTAL STAKED</small><strong>${fmt(S.spent||0)}</strong></div><div><small>BEST RECENT NET</small><strong>${fmt(best)}</strong></div></div><button class="bg" onclick="startRun()">REBOOT // NEW RUN</button><button onclick="vaNavigate('menu')">RETURN TO PORTAL</button></div>`;}return r;};
+
+
+// V15 • The Satin Wire. Table rules produce a result before the presentation
+// draws it. Only the existing pay/award/settle path can touch the bankroll.
+const Satin = (() => {
+  const tables = {
+    sicbo: {name:'Signal Sic Bo', icon:'⚄', description:'Three ivory dice under a smoked-glass dome.', choices:['Small','Big','Any triple'], rules:'Small covers 4–10. Big covers 11–17. Both pay 1:1 and lose on triples. Any triple pays 30:1.'},
+    baccarat: {name:'Ghost Baccarat', icon:'♠', description:'An eight-deck shoe at the last occupied table.', choices:['Player','Banker','Tie'], rules:'Closest to nine wins. Player pays 1:1, Banker pays 0.95:1, and Tie pays 8:1. A tie returns Player and Banker stakes. Third cards follow the standard tableau.'}
+  };
+  const totals = hand => hand.reduce((sum,card) => sum + Math.min(card % 13 + 1,10),0) % 10;
+  function shoe() {
+    // Fisher–Yates shuffle of eight complete decks. Reserve six cards per coup.
+    const cards = Array.from({length:416}, (_,i) => i % 52);
+    for (let i=cards.length-1; i>0; i--) {
+      const j = rnd(i+1);
+      [cards[i],cards[j]] = [cards[j],cards[i]];
+    }
+    return cards;
+  }
+  function bankerDraw(total, third) {
+    if (third === null) return total < 6;
+    return total <= 2 || (total === 3 && third !== 8) ||
+      (total === 4 && third >= 2 && third <= 7) ||
+      (total === 5 && third >= 4 && third <= 7) ||
+      (total === 6 && (third === 6 || third === 7));
+  }
+  function deal(cards) {
+    const player=[], banker=[];
+    for (let i=0;i<2;i++) { player.push(cards.pop()); banker.push(cards.pop()); }
+    if (Math.max(totals(player),totals(banker)) < 8) {
+      let third=null;
+      if (totals(player)<6) {
+        player.push(cards.pop());
+        third=totals(player.slice(-1));
+      }
+      if (bankerDraw(totals(banker),third)) banker.push(cards.pop());
+    }
+    const p=totals(player), b=totals(banker);
+    return {player,banker,winner:p===b?'Tie':p>b?'Player':'Banker',label:'Player '+p+' / Banker '+b};
+  }
+  function roll(dice) {
+    const total=dice.reduce((a,b)=>a+b,0);
+    const triple=dice.every(face=>face===dice[0]);
+    return {dice,winner:triple?'Any triple':total<=10?'Small':'Big',label:dice.join(' + ')+' = '+total};
+  }
+  function multiplier(choice,winner) {
+    if (winner==='Tie' && (choice==='Player'||choice==='Banker')) return 1;
+    if (choice!==winner) return 0;
+    return ({Small:2,Big:2,'Any triple':31,Player:2,Banker:1.95,Tie:9})[choice];
+  }
+  function state() {
+    // Stored on the run so saves preserve the shoe and the most recent hands.
+    return S.satin ||= {choices:{},results:{},shoe:[]};
+  }
+  function choose(index) {
+    if (view!=='floor'||!tables[tab]||vaActive()||!tables[tab].choices[index]) return;
+    state().choices[tab]=index;
+    render(true);
+  }
+  function play() {
+    if (view!=='floor'||!tables[tab]||vaActive()||S.over) return;
+    const g=tab, data=state(), choice=tables[g].choices[data.choices[g]||0], stake=bt(g);
+    if (!pay(stake)) return;
+    let result;
+    if (g==='sicbo') result=roll(Array.from({length:3},()=>1+rnd(6)));
+    else {
+      if (data.shoe.length<6) { data.shoe=shoe(); log('GHOST BACCARAT // Fresh eight-deck shoe'); }
+      result=deal(data.shoe);
+    }
+    const base=Math.round(stake*multiplier(choice,result.winner));
+    const returned=base?award({base},g,null):0;
+    data.results[g]={...result,choice,returned};
+    log(tables[g].name+' // '+result.label+' / '+result.winner+' / '+choice+' returned '+fmt(returned),returned>=stake?'w':'l');
+    vaSettle();
+    render(true);
+    const surface=document.querySelector('.satin-felt');
+    if(surface) surface.classList.add('satin-dealt');
+    if(surface && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      for(const piece of surface.querySelectorAll('.satin-piece')) {
+        piece.animate([{transform:'perspective(450px) translateY(-20px) rotateY(-75deg)'},{transform:'perspective(450px) translateY(0) rotateY(0)'}],{duration:430,easing:'ease-out'});
+      }
+    }
+  }
+  function hand(label,cards) {
+    const ranks=['A','2','3','4','5','6','7','8','9','10','J','Q','K'], suits=['♠','♥','♣','♦'];
+    const faces=cards.map(c=>'<b class="satin-piece satin-card suit-'+Math.floor(c/13)+'">'+ranks[c%13]+'<small>'+suits[Math.floor(c/13)]+'</small></b>').join('');
+    return '<div><small>'+label+'</small><div class="satin-hand">'+(faces||'<i class="satin-back">VA</i>')+'</div></div>';
+  }
+  // A six-sided CSS 3D mesh keeps the roll self-contained in the HTML.
+  // The inverse of each face rotation turns the resolved number toward the glass.
+  function die(face) {
+    const fronts=['rotateY(0deg)','rotateY(-90deg)','rotateX(-90deg)','rotateX(90deg)','rotateY(90deg)','rotateY(180deg)'];
+    const glyphs=['⚀','⚁','⚂','⚃','⚄','⚅'];
+    return '<span class="satin-dome" role="img" aria-label="Die '+face+'"><span class="satin-cube" style="--result:'+fronts[face-1]+'">'+glyphs.map((g,i)=>'<i class="face f'+i+'">'+g+'</i>').join('')+'</span></span>';
+  }
+  function panel(g) {
+    const t=tables[g], data=state(), r=data.results[g], index=data.choices[g]||0;
+    const pieces=g==='sicbo'?(r?r.dice.map(die).join(''):'<em>The dice are under the dome.</em>'):hand('PLAYER',r?.player||[])+hand('BANKER',r?.banker||[]);
+    const choices=t.choices.map((c,i)=>'<button aria-pressed="'+(i===index)+'" onclick="Satin.choose('+i+')">'+c+'</button>').join('');
+    return '<section class="game satin-table"><header><small>THE SATIN WIRE · PRIVATE TABLES</small><h2>'+t.name+'</h2></header><div class="satin-felt">'+pieces+'</div><p role="status">'+(r?vaEsc(r.label+' · '+r.winner+' · Returned '+fmt(r.returned)):'Table open. Select a bet and stake.')+'</p><div class="satin-choices">'+choices+'</div>'+vaBet(g)+'<button class="play" onclick="Satin.play()" '+(S.turns<1||S.bank<bt(g)?'disabled':'')+'>'+(g==='sicbo'?'ROLL DICE':'DEAL COUP')+'</button><details><summary>Table rules and returns</summary>'+t.rules+' Listed payouts are base profit before relic and floor effects.</details></section>';
+  }
+  for (const [key,t] of Object.entries(tables)) {
+    VA_GAMES.push([key,t.name,t.icon,t.description]); BX[key]=1; NEW[key]=()=>panel(key);
+  }
+  return {choose,play};
+})();
+
+// Every rail control calls the same navigation or inventory handlers as the
+// original browser chrome. Locked wagers keep their normal navigation guards.
+const satinNav=vaNavBar;
+vaNavBar=function(){
+  const nav=satinNav();
+  return nav.replace('</div>','<button onclick="hint()">Floor map</button><button onclick="vaInventory()">Relics &amp; supplies</button><button onclick="SatinLog()">Action log</button><button onclick="loadG()" '+(vaActive()?'disabled':'')+'>Load session</button></div>');
+};
+function SatinLog(){
+  const source=document.querySelector('#log');
+  const lines=source?.innerText.trim()||'No actions recorded.';
+  win95('ACTION LOG',vaEsc(lines).replace(/\n/g,'<br>'),['Close'],()=>{});
+}
+const satinLobby=vaLobby;
+vaLobby=function(){
+  return satinLobby().replace('WELCOME TO THE UNDERGROUND // 1999','MIRAGE EXCHANGE · AFTER HOURS SERVICE').replace('YOUR PC IS HOSTAGE. THE SYNDICATE WANTS ITS CHIPS.','Your line has been tapped. The house wants its cut.');
+};
+
+// Pixel marquee drawn once per lobby render. Integer coordinates give the club
+// its own neon frontage, venetian blinds, scalloped awning and checkerboard tiles.
+function satinMarquee(){
+  const canvas=document.querySelector('.satin-sign');
+  if(!canvas)return;
+  const ctx=canvas.getContext('2d');
+  if(!ctx)return;
+  const rect=(x,y,w,h,color)=>{ctx.fillStyle=color;ctx.fillRect(x,y,w,h);};
+  rect(0,0,320,54,'#151923');
+  for(let y=2;y<31;y+=4)rect(0,y,320,1,'#4c3245');
+  for(let x=0;x<320;x+=16){
+    rect(x,0,16,5,x%32?'#a7576f':'#753f61');rect(x+2,5,12,2,'#d69195');
+    rect(x,43,8,3,'#765662');rect(x+8,46,8,4,'#846675');
+  }
+  for(const x of [12,80,228,296]){
+    rect(x,14,8,27,'#60455e');rect(x,14,2,27,'#d89a96');
+    rect(x-3,11,14,4,'#e1b3a2');rect(x-3,39,14,3,'#9b6371');
+  }
+  rect(100,11,120,23,'#bc807c');rect(102,13,116,19,'#173333');
+  ctx.textAlign='center';ctx.font='bold 11px monospace';ctx.fillStyle='#ffce9e';ctx.fillText('THE SATIN WIRE',160,26);
+  rect(110,36,100,2,'#bc736d');rect(104,39,112,2,'#89596c');rect(97,42,126,2,'#654051');
+}
+const satinMenu=menuView;
+menuView=function(container){
+  satinMenu(container);
+  const marquee=container.querySelector('.va-marquee');
+  if(marquee)marquee.textContent='★ MIRAGE EXCHANGE / DIAL-UP SERVICE ★ THE HOUSE HAS YOUR LINE ★';
+  const footer=container.querySelector('.va-entry-footer');
+  if(footer)footer.textContent='V15 · THE SATIN WIRE // FICTIONAL CHIPS // LOCAL RUN SAVE';
+  const top=container.querySelector('.va-entry-top');
+  if(top)top.insertAdjacentHTML('beforebegin','<canvas class="satin-sign" width="320" height="54" aria-label="The Satin Wire neon entrance"></canvas>');
+  satinMarquee();
+};
+const satinRender=render;
+render=function(...args){
+  const value=satinRender.apply(this,args);
+  if(view==='floor' && tab==='deck'){
+    document.querySelector('.va-lobby-hero')?.insertAdjacentHTML('afterbegin','<canvas class="satin-sign" width="320" height="54" aria-label="The Satin Wire neon entrance"></canvas>');
+    satinMarquee();
+  }
+  return value;
+};
 
 newRun(); S = null; render();
 </script>
