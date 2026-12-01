@@ -74,6 +74,7 @@ render=function(...args){
       body?.insertAdjacentHTML('afterbegin','<header class="neon-gamehead"><small>The Velvet Abyss</small><b>'+vaEsc(NEON_TITLES[tab])+'</b></header>');
     }
   }
+  casinoRefreshPage();
   return result;
 };
 
