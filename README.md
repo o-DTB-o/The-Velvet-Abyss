@@ -1,6 +1,6 @@
 # The Velvet Abyss
 
-**Current approved build** — V14 Countermeasure Protocol. Open `The Velvet Abyss.html` directly in a browser to play with fictional chips. V14 includes a 5 × 5 slot grid with 25 paylines, win-line inspection, Countermeasure contracts, and game-over popup cleanup.
+**V15 · The Satin Wire** brings the Mirage Exchange casino to the original 1990s browser shell. Open `The Velvet Abyss.html` in a modern browser to play. The two new tables, Signal Sic Bo and Ghost Baccarat, share the run economy, action log, relic scoring and floor contracts with the existing eight games. The CSS 3D dice and pixel marquee run offline.
 
 See [Development workspace and release workflow](dev-workspace/README.md) for build publishing and the Site source.
 

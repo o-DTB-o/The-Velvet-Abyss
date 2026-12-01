@@ -1,1 +1,6 @@
-{"version":"V14","title":"Countermeasure Protocol","sequence":14,"sha256":"023f8990d2e5312023fcdcc21eb00f402568e8f0d58201ec90a8ccb097c69ca6"}
+{
+  "version": "V15",
+  "title": "The Satin Wire",
+  "sequence": 15,
+  "sha256": "22734cbc5719b69b405df6af328f57c309321ea9b492852cb42ab8100856f256"
+}
