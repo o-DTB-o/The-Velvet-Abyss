@@ -1,0 +1,14 @@
+{
+  "name": "velvet-abyss-rewired",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node qa/check.mjs",
+    "build": "node build.mjs"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "esbuild": "^0.25.12",
+    "three": "^0.180.0"
+  },
+  "private": true
+}
