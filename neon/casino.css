@@ -1,0 +1,121 @@
+/* Presentation common to the casino routes. Each table retains its own accent. */
+#app{
+  --casino-frame:#181038;--casino-soft:#baa9d3;--casino-ink:#090719;
+  --casino-line:#69528c;--casino-trim:#5c2d9a;--casino-accent:#fb82d9;
+}
+#app[data-theme=teal]{--casino-frame:#0c2930;--casino-line:#348690;--casino-trim:#105767;--casino-soft:#a8d5d6}
+#app[data-theme=amber]{--casino-frame:#322016;--casino-line:#9a6c4c;--casino-trim:#81421a;--casino-soft:#e9c29e}
+#app #neon-title,#app #view .va-wire>h3{background:linear-gradient(90deg,#100b22,var(--casino-trim))}
+#app #screen #view .va-layout{background:radial-gradient(ellipse at 34% -10%,var(--casino-trim),var(--casino-ink) 60%);grid-template-columns:minmax(0,1fr) minmax(220px,23%);gap:10px;padding:9px}
+#app #view .va-stage,#app #view .va-wire{border:1px solid var(--casino-line);box-shadow:0 2px 10px #0008;background:#0e0a23}
+#app #view .va-stage{padding:0}
+#app #view .va-stage > h3:not([hidden]){margin:0;padding:7px 10px}
+#app #view .va-stage:not([data-g=deck]) .va-game-body{display:block;padding:0 9px;min-width:0}
+#app #view .va-stage .casino-game{width:100%;background:#110c27;gap:9px;padding:0 0 8px;min-width:0;color:#fff3fb}
+.casino-toolbar{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:7px 9px;margin:0 0 8px;border-bottom:1px solid var(--casino-line);color:var(--casino-soft);background:var(--casino-frame);font:600 12px/1.4 Tahoma,sans-serif}
+.casino-toolbar>div{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#view .casino-toolbar button,.casino-preferences select{padding:4px 8px;min-height:30px;border:1px solid var(--casino-line);background:#211641;color:#f4e5ff;font:600 12px Tahoma,sans-serif}
+#view .casino-toolbar button:first-child{margin:0}
+#view .casino-toolbar button:hover:enabled,#view .casino-toolbar button[aria-pressed=true]{background:var(--casino-trim);color:white}
+#app.casino-theater #view .va-layout:has(.casino-game){grid-template-columns:1fr}
+#app.casino-theater #view .va-layout:has(.casino-game) .va-wire{display:none}
+#view .casino-game .v10-banner,#view .casino-game .va-slot-banner,#view .casino-game.satin-table>header,#view .neon-gamehead{
+  width:100%;min-height:60px;max-height:none;border:1px solid var(--casino-line);border-bottom:2px solid var(--table-accent,var(--casino-accent));
+  background-position:center 40%;padding:8px 11px;
+}
+#view .casino-game .v10-banner h2,#view .casino-game .va-slot-banner strong,#view .casino-game.satin-table h2{color:#ffe8f9;text-shadow:0 0 12px var(--table-accent,var(--casino-accent)),2px 2px #3e1958;font-size:clamp(23px,3.4vw,43px)}
+#view .casino-game .v10-online{color:var(--table-accent,var(--casino-accent))}
+#view .casino-game .v10-sun{opacity:.2}
+#view .casino-game .v10-controls,#view .casino-game .pctl,#view .casino-game .casino-roulette-chips{
+  width:100%;align-self:stretch;gap:8px;min-height:48px;margin:0;padding:8px;justify-content:space-between;
+  border:1px solid var(--casino-line);background:linear-gradient(180deg,var(--casino-frame),#110c25);
+}
+#view .casino-game .v10-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+#view .casino-game .va-bet{margin:0;gap:4px;min-width:0;font-size:12px}
+#view .casino-game .va-bet strong{padding:4px 7px;color:#ffdfa4;background:#070618;border:1px inset #745e90}
+#view .casino-game .va-bet button{border:1px solid #796ba0;background:#292043;color:#faf1ff;padding:4px 7px;min-height:29px}
+#view .casino-game .va-bet button.on,#view .casino-game .va-bet button:hover:enabled{background:#593879;border-color:#e9a6da}
+#view .casino-game button.play,#view .casino-game button[onclick="rSpin()"]{min-width:108px;min-height:37px;border:1px solid #f795e4;background:linear-gradient(#ab2c91,#651852);color:white;border-radius:3px;font:800 13px Tahoma,sans-serif;box-shadow:inset 0 0 9px #f465ce70,0 0 9px #fc42c735}
+#view .casino-game button[onclick*="Cash()"]{background:linear-gradient(#227853,#17553e);color:#efffe8;border-color:#82e4ab}
+#view .casino-game button:focus-visible,.casino-toolbar button:focus-visible{outline:2px solid #fff0a8;outline-offset:2px}
+#view .casino-game .v10-playgrid{gap:7px;width:100%;min-width:0}
+#view .casino-game .v10-side{gap:7px}
+#view .casino-game .v10-panel h4{background:#251848;color:#ead3fb}
+#view .casino-game .v10-panel h4 span{display:none}
+.casino-receipt{order:15;display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px 10px;width:100%;padding:6px 8px;background:#0a0a19;border:1px solid var(--casino-line);color:var(--casino-soft);font:11px/1.6 'Courier New',monospace}
+.casino-receipt b{color:#ffe5b2}
+.casino-receipt .casino-up{color:#aaf9d3}
+.casino-receipt .casino-down{color:#ff9cb3}
+.casino-state{color:#e9d3fa;font-weight:bold}
+#view .va-history{margin:1px 9px 7px}
+#view .casino-game[data-room=slots]{--table-accent:#f76fdb}
+#view .casino-game[data-room=slots] .va-slot-display{background:linear-gradient(180deg,#1e0c2c,#090716);border:1px solid #9f5db5;padding:6px}
+#view .casino-game[data-room=slots] .va-slot-display canvas{border:3px ridge #e89acb;box-shadow:0 0 18px #ff4ed070}
+#app[data-cabinet=amber] #view .va-slot-display canvas{border-color:#f8c489;box-shadow:0 0 15px #e7a65370}
+#app[data-cabinet=ice] #view .va-slot-display canvas{border-color:#8eebff;box-shadow:0 0 15px #5be3ff70}
+#view .casino-game[data-room=plinko]{--table-accent:#a981fc}
+#view .casino-game[data-room=crash]{--table-accent:#5bfac0}
+#view .casino-game[data-room=mines]{--table-accent:#70d5f9}
+#view .casino-game[data-room=wheel]{--table-accent:#f6b875}
+#view .casino-game[data-room=roul]{--table-accent:#f47c9c}
+#view .casino-game[data-room=hilo]{--table-accent:#ea8fe0}
+#view .casino-card-table{--table-accent:#78ddbb}
+#view .casino-dice-table{--table-accent:#ffbc8b}
+#view .casino-game .va-felt,#view .casino-game[data-room=baccarat] .satin-felt{border:4px ridge #bc976a;background:radial-gradient(ellipse at 50% 45%,#17664f,#0b382b 61%,#071c1c);box-shadow:inset 0 0 36px #061913}
+#view .casino-game[data-room=sicbo] .satin-felt{border-color:#be8a92;background:radial-gradient(ellipse,#67394a,#361b37 68%,#16122e)}
+#view .casino-game .satin-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%}
+#view .casino-game .satin-choices button{display:grid;gap:4px;justify-items:center;padding:8px 3px;border:1px solid #887098;background:#241735;color:#fff0fa}
+#view .casino-game .satin-choices button[aria-pressed=true]{border-color:#f5a8db;background:#69335e;color:white}
+#view .casino-game .satin-choices small{color:#fae7ba;text-transform:none;font:11px Tahoma,sans-serif;text-align:center}
+#view .casino-card-table .v10-cardback,#view .casino-card-table .va-back,#view .casino-card-table .satin-back{background:repeating-conic-gradient(#552d79 0 25%,#85519c 0 50%) 0 0/10px 10px}
+#app[data-cards=circuit] #view :is(.v10-cardback,.va-back,.satin-back){background:repeating-linear-gradient(90deg,#153b43 0 3px,#398b86 3px 5px,#18313b 5px 11px)}
+#app[data-cards=chevron] #view :is(.v10-cardback,.va-back,.satin-back){background:repeating-linear-gradient(135deg,#583048 0 4px,#a36e63 4px 7px,#532b54 7px 12px)}
+#view .casino-game .va-ice{border-color:#72abf7;min-height:32px}
+#view .casino-game .va-ice.gem{border-color:#8bffc9;box-shadow:inset 0 0 12px #56edbe87}
+.casino-pockets{display:flex;width:100%;gap:2px;padding:3px;background:#100b22}
+.casino-pockets span{flex:1;min-width:0;text-align:center;overflow:hidden;padding:3px 0;color:#211025;background:#a9abc9;font:700 clamp(7px,1vw,12px) monospace}
+.casino-pockets .premium{background:#fc91cb}
+.casino-pockets .even{background:#83d8c0}
+#view .casino-game .casino-roulette{width:100%;display:grid;grid-template-columns:minmax(150px,1fr) minmax(0,2.4fr);gap:8px;align-items:center;background:#0a302a;border:1px solid #588675;padding:6px}
+#view .casino-roulette #rw{width:min(100%,230px)!important;height:auto;max-height:none}
+#view .casino-roulette .rt{width:100%;margin:0;grid-template-columns:repeat(14,minmax(0,1fr))}
+#view .casino-roulette button.rc{min-width:0;min-height:28px;padding:1px;font-size:clamp(8px,1.2vw,14px);border-radius:0;border:1px solid #74b29a}
+#view .casino-roulette button.rc.red{background:#8b2943;color:white}
+#view .casino-roulette button.rc.blk{background:#1b1a29;color:white}
+#view .casino-roulette button.rc.zero,#view .casino-roulette button.rc.out{background:#125043;color:#f1fbe7}
+#view .casino-game[data-room=roul] .casino-roulette-chips button[onclick^="rChip"]{border:2px dashed #deb5c9;border-radius:100px;background:#633859;color:#fff3e9;min-width:43px;min-height:34px}
+#view .casino-game[data-room=roul] .casino-roulette-chips button.bg[onclick^="rChip"]{background:#eed18e;color:#322439;border-color:#fff0b6}
+#screen .casino-preferences{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-width:220px;text-align:left}
+#screen .casino-preferences label{display:grid;gap:4px;font:12px Tahoma,sans-serif}
+#app[data-crt=off] #screen::after{display:none}
+#app[data-crt=high] #screen::after{opacity:.68}
+#app[data-text=large] :is(.casino-toolbar,.casino-receipt,#view #log,.casino-game .va-bet,.casino-game .v10-panel){font-size:14px}
+@media(max-width:760px){
+ #app #screen #view .va-layout{display:flex;flex-direction:column;padding:5px}
+ #app #view .va-stage:not([data-g=deck]) .va-game-body{padding:0 4px}
+ #view .casino-game .casino-roulette{grid-template-columns:1fr}
+ #view .casino-roulette #rw{width:min(48%,150px)!important}
+ #view .casino-game .v10-controls,#view .casino-game .pctl{justify-content:flex-start;padding:6px}
+ #view .casino-game .va-bet button{min-height:34px;padding:3px 6px}
+}
+#view .casino-road{display:flex;gap:4px;align-items:center;flex-wrap:wrap;width:100%;padding:6px;background:#100b21;border:1px solid var(--casino-line);font:11px Tahoma,sans-serif}
+#view .casino-road strong{padding:4px;color:#dfcaec}
+#view .casino-road span{display:grid;place-items:center;width:23px;height:23px;background:#41264f;color:#fff;border:1px solid #ad8dbc;font-weight:700}
+#view .casino-road [data-result=Player],#view .casino-road [data-result=Small]{background:#244969;border-color:#88bff8}
+#view .casino-road [data-result=Banker],#view .casino-road [data-result=Big]{background:#693550;border-color:#ffc2d9}
+#view .casino-road [data-result=Tie],#view .casino-road [data-result="Any triple"]{background:#245846;border-color:#84e4ba}
+#view .casino-game[data-room=crash] #cr2{width:100%;height:auto;max-height:410px;object-fit:contain}
+#view .casino-game[data-room=slots] .va-slot-display{grid-template-columns:minmax(105px,1fr) minmax(0,1.75fr) minmax(105px,1fr)}
+#view .casino-game[data-room=slots] .va-slot-display canvas{width:100%!important;height:auto;object-fit:contain}
+@media(max-width:650px){
+ #view .casino-game[data-room=slots] .va-slot-display{display:grid;grid-template-columns:minmax(0,1fr)}
+ #view .casino-game[data-room=slots] .va-slot-display canvas{grid-row:1;max-height:400px!important}
+ #view .casino-toolbar{flex-wrap:wrap}
+}
+#app[data-motion=off] #view .satin-cube{animation:none}
+.casino-categories{display:flex;flex-wrap:wrap;align-items:center;gap:5px;padding:5px 0}
+#view .casino-categories button{background:#21163e;border:1px solid var(--casino-line);border-radius:3px;color:#efe1fa;padding:5px 10px;min-height:30px;font:600 12px Tahoma,sans-serif}
+#view .casino-categories button[aria-pressed=true]{background:#4d2867;border-color:#efa1dc;color:#fff}
+#view .casino-categories button:focus-visible{outline:2px solid #ffdca0}
+#view .va-tile[hidden]{display:none!important}
+.casino-pockets .landed{outline:1px solid #ffe4ac;outline-offset:1px;background:#ffe4ac}
