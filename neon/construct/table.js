@@ -5,6 +5,7 @@ const Construct = (() => {
   const abbreviations=['AN','CT','EN','OP','SE','EX','A','K','Q','J','10','9','☎','▣','ϟ'];
   const featureBuysEnabled=__CONSTRUCT_BUYS__;
   const initial=Array.from({length:6},(_,r)=>Array.from({length:4},(_,i)=>(r+i*4)%14));
+  let renderRound=0;
   let playback, betIndex=1, overclock=false, profile='96.05', audio=true;
   const timers={Nudge:180,Spin:410,'Nudge & Expand':530,'Evaluate Ways':530,'Code Purge':300,'Gravity Drop':270,'Breach Meter':180,Settled:150,'Total Breach':700};
   const stageNames={Nudge:'Override nudge',Spin:'Code materializing','Nudge & Expand':'System override','Evaluate Ways':'Winning ways','Code Purge':'Code purge','Gravity Drop':'Recompile','Breach Meter':'Breach meter',Settled:'Signal stable','Total Breach':'System Crash · Total Breach'};
@@ -20,22 +21,94 @@ const Construct = (() => {
     return '<span class="construct-symbol symbol-'+id+'" title="'+math.symbols[id]+'" role="img" aria-label="'+math.symbols[id]+'">'+
       '<i>'+abbreviations[id]+'</i><small>'+vaEsc(math.symbols[id])+'</small></span>';
   }
-  function reel(column,reelIndex,frame){
-    const multiplier=frame.overrides?.[reelIndex], mark=frame.marked||[];
-    if(multiplier)return '<div class="construct-reel override" aria-label="Expanded wild reel, '+multiplier+' times"><span>ϟ</span><b>'+multiplier+'×</b><small>SYSTEM OVERRIDE</small></div>';
-    const nudge=frame.nudges?.[reelIndex];
-    return '<div class="construct-reel" style="--rows:'+column.length+'">'+column.map((id,row)=>
-      '<div class="construct-cell '+(mark.includes(reelIndex*6+row)?'marked ':'')+
-      (frame.converted?.includes(id)?'converted':'')+'">'+(nudge&&row===nudge.row?'<span class="construct-nudge">'+nudge.factor+'×</span>':nudge&&row===frame.moves[reelIndex]?'':symbol(id))+'</div>').join('')+'</div>';
+  function phase(frame){
+    return 'phase-'+(frame.stage||'Ready').toLowerCase().replace(/[^a-z]+/g,'-');
+  }
+  function tileMarkup(id,key,row,count,marked,converted){
+    return '<div class="construct-cell'+(marked?' marked':'')+(converted?' converted':'')+
+      '" data-tile="'+key+'" data-symbol="'+id+'" style="top:'+row/count*100+'%;height:'+100/count+'%">'+symbol(id)+'</div>';
   }
   function scene(frame){
-    const ran=frame||{grid:initial,ways:4096};
-    const stage=ran.stage||'Ready';
-    const stageClass=stage.toLowerCase().replace(/[^a-z]+/g,'-');
-    return '<div class="construct-cabinet phase-'+stageClass+'" style="--construct-rows:'+Math.max(...ran.grid.map(c=>c.length))+'">'+
-      '<div class="construct-indicators"><b>◉</b><span>'+ran.ways.toLocaleString('en-GB')+' WAYS</span></div>'+
-      '<div class="construct-reels" aria-label="Six reels">'+ran.grid.map((col,i)=>reel(col,i,ran)).join('')+'</div>'+
-      (stage==='Total Breach'?'<div class="construct-cap"><small>27,000× MAX WIN</small><strong>TOTAL BREACH</strong></div>':'')+'</div>';
+    const board=frame||{grid:initial,ways:4096};
+    return '<div class="construct-cabinet '+phase(board)+'" style="--construct-rows:'+Math.max(...board.grid.map(c=>c.length))+'">'+
+      '<div class="construct-indicators"><b>◉</b><span data-construct-ways>'+board.ways.toLocaleString('en-GB')+' WAYS</span></div>'+
+      '<div class="construct-reels" aria-label="Six reels">'+board.grid.map((col,i)=>
+        '<div class="construct-reel" style="--rows:'+col.length+'">'+col.map((id,row)=>
+          tileMarkup(id,board.tiles?.[i]?.[row]??'initial-'+i+'-'+row,row,col.length,
+            board.marked?.includes(i*6+row),board.converted?.includes(id))).join('')+
+        '<div class="construct-override-layer" hidden></div></div>').join('')+'</div></div>';
+  }
+  function reconcile(cabinet,frame,duration){
+    const reels=cabinet.querySelectorAll('.construct-reel');
+    cabinet.className='construct-cabinet '+phase(frame);
+    cabinet.style.setProperty('--construct-phase-time',duration+'ms');
+    cabinet.style.setProperty('--construct-rows',Math.max(...frame.grid.map(c=>c.length)));
+    cabinet.querySelector('[data-construct-ways]').textContent=frame.ways.toLocaleString('en-GB')+' WAYS';
+    const marked=new Set(frame.marked||[]);
+    for(const [reel,column] of frame.grid.entries()){
+      const track=reels[reel];
+      const previousCount=Number(track.style.getPropertyValue('--rows'));
+      const oldTiles=Array.from(track.querySelectorAll('.construct-cell'));
+      const previous=new Map(oldTiles.map((tile,row)=>[tile.dataset.tile,{tile,row}]));
+      const keys=column.map((_,row)=>String(frame.tiles?.[reel]?.[row]??'initial-'+reel+'-'+row));
+      const keep=new Set(keys);
+      for(const tile of oldTiles)if(!keep.has(tile.dataset.tile))tile.remove();
+      const layer=track.lastElementChild;
+      const factor=frame.overrides?.[reel]||0;
+      if(layer.dataset.factor!==String(factor)){
+        layer.dataset.factor=factor;
+        layer.hidden=!factor;
+        layer.innerHTML=factor?'<span>ϟ</span><b>'+factor+'×</b><small>SYSTEM OVERRIDE</small>':'';
+        if(factor)layer.setAttribute('aria-label','Expanded wild reel, '+factor+' times');
+        else layer.removeAttribute('aria-label');
+      }
+      const entering=keys.filter(key=>!previous.has(key)).length;
+      track.style.setProperty('--rows',column.length);
+      let fresh=0;
+      for(const [row,id] of column.entries()){
+        const key=keys[row],old=previous.get(key);
+        let tile=old?.tile;
+        if(!tile){
+          layer.insertAdjacentHTML('beforebegin',tileMarkup(id,key,row,column.length,false,false));
+          tile=layer.previousElementSibling;
+        }else if(tile.dataset.symbol!==String(id)){
+          tile.innerHTML=symbol(id);
+          tile.dataset.symbol=id;
+        }
+        if(factor)tile.setAttribute('aria-hidden','true');
+        else tile.removeAttribute('aria-hidden');
+        tile.classList.toggle('marked',marked.has(reel*6+row));
+        tile.classList.toggle('converted',!!frame.converted?.includes(id));
+        const nudge=frame.nudges?.[reel];
+        const nudgeValue=nudge?.row===row?nudge.factor:0;
+        if(nudgeValue){
+          let indicator=tile.querySelector('.construct-nudge');
+          if(!indicator){
+            indicator=document.createElement('span');
+            indicator.className='construct-nudge';
+            tile.append(indicator);
+          }
+          indicator.textContent=nudgeValue+'×';
+        }else tile.querySelector('.construct-nudge')?.remove();
+        const destination=row/column.length*100;
+        const change=frame.motion?.[reel]?.[row];
+        const fallback=old?old.row/previousCount*100:(fresh++-entering)/column.length*100;
+        const origin=change?change.from/change.fromRows*100:fallback;
+        const height=100/column.length;
+        tile.style.top=destination+'%';
+        tile.style.height=height+'%';
+        track.insertBefore(tile,layer);
+        for(const effect of tile.getAnimations())if(!(effect instanceof CSSAnimation))effect.cancel();
+        // Percentage keyframes keep the tile clipped and on-path during resize.
+        if(duration&&origin!==destination)tile.animate(
+          [{top:origin+'%'},{top:destination+'%'}],
+          {duration:duration*.84,delay:frame.stage==='Spin'?reel*duration*.022:0,easing:'cubic-bezier(.2,.7,.36,1)'});
+      }
+    }
+    let cap=cabinet.querySelector('.construct-cap');
+    if(frame.stage==='Total Breach'&&!cap){
+      cabinet.insertAdjacentHTML('beforeend','<div class="construct-cap"><small>27,000× MAX WIN</small><strong>TOTAL BREACH</strong></div>');
+    }else if(frame.stage!=='Total Breach')cap?.remove();
   }
   function status(frame){
     const items=[1,2,3,4,5].map(id=>'<span class="'+(frame?.converted?.includes(id)?'corrupted':'')+'" title="'+math.symbols[id]+'">'+abbreviations[id]+'</span>');
@@ -67,18 +140,20 @@ const Construct = (() => {
       '<button onclick="Construct.paytable()">Paytable</button></div></aside><div data-construct-scene>'+scene(frame)+'</div></div>'+
       '<div data-construct-status>'+status(frame)+'</div>'+controls()+'</section>';
   }
-  function showFrame(round){
-    const cabinet=$('[data-construct-scene]');
+  function showFrame(round,duration=0,withSound=true){
+    const cabinet=$('[data-construct-scene] .construct-cabinet');
     if(!cabinet)return;
-    cabinet.innerHTML=scene(round.frame);
+    reconcile(cabinet,round.frame,duration);
     $('[data-construct-status]').innerHTML=status(round.frame);
     $('[data-construct-win]').textContent=fmt(round.frame.paid*round.wager/100);
-    sound(round.frame.stage);
+    if(withSound)sound(round.frame.stage);
   }
   function finish(round){
     if(round!==playback)return;
     clearTimeout(round.timer);
     const last=round.frames.at(-1);
+    round.frame=last;
+    showFrame(round,0,false);
     // The quote may apply normal Velvet Abyss run adjustments. The same
     // advertised hard cap applies to the credited return as well as the math.
     const base=Math.round(round.result.paid*round.wager/100);
@@ -91,12 +166,16 @@ const Construct = (() => {
     if(round!==playback)return;
     if(++round.index>=round.frames.length){finish(round);return;}
     round.frame=round.frames[round.index];
-    showFrame(round);
     const lowMotion=casinoOptions.motion==='off'||casinoMotionPreference.matches;
     const time=round.frame.amount>=5000 ? Math.max(800,timers[round.frame.stage]||180) : timers[round.frame.stage]||180;
     const factor=lowMotion?.16:casinoOptions.speed==='quick'?.58:1;
-    round.timer=setTimeout(()=>next(round),Math.max(30,time*factor));
+    const duration=Math.max(30,time*factor);
+    showFrame(round,lowMotion||document.hidden?0:duration);
+    round.timer=setTimeout(()=>next(round),duration);
   }
+  document.addEventListener('visibilitychange',()=>{
+    if(!document.hidden&&playback)showFrame(playback,0,false);
+  });
   function play(tier=0){
     if(view!=='floor'||tab!=='construct'||vaActive()||S.over||S.turns<1)return;
     if(tier&&(!featureBuysEnabled||![100,200,500,'mystery'].includes(tier)))return;
@@ -108,9 +187,11 @@ const Construct = (() => {
     log('CONSTRUCT · '+(buy?buy+' purchased Breach Spins':overclock?'Overclock active':'Base spin')+' · '+fmt(cost),'w');
     // Echo Ban cancels natural features here just as it does at Velvet Slots.
     const config=S.floor===6?{...math.config,scatterChance:0,overclockScatter:0}:math.config;
-    const {state:result,frames}=math.createRound({profile,overclock,buy,config,record:true});
+    const lastBoard=store().last?.frame;
+    while(lastBoard?.tiles?.[0]?.[0]?.startsWith?.('round-'+(renderRound+1)+'-'))renderRound++;
+    const {state:result,frames}=math.createRound({profile,overclock,buy,config,record:true,tilePrefix:'round-'+(++renderRound)});
     busy=true;
-    playback={result,frames,index:-1,frame:frames[0],wager,cost};
+    playback={result,frames,index:-1,frame:store().last?.frame||{grid:initial,ways:4096,paid:0},wager,cost};
     render(true);
     next(playback);
   }
@@ -131,7 +212,11 @@ const Construct = (() => {
       '<label for="construct-profile">Math preset</label> <select id="construct-profile" onchange="Construct.profile(this.value)" '+(playback?'disabled':'')+'>'+
       Object.keys(math.profiles).map(p=>'<option value="'+p+'" '+(p===profile?'selected':'')+'>'+p+'% target</option>').join('')+'</select></div>',['Close'],()=>{},'');
   }
-  return {panel,play,paytable,buyMenu,stake(){return BETS[betIndex]*(overclock?3:1);},skip(){if(playback)finish(playback);},toggleClock(){if(!playback){overclock=!overclock;render(true);}},
+  return {panel,play,paytable,buyMenu,syncScene(){
+    const cabinet=$('[data-construct-scene] .construct-cabinet');
+    const board=playback?.frame||store().last?.frame;
+    if(cabinet&&board)reconcile(cabinet,board,0);
+  },stake(){return BETS[betIndex]*(overclock?3:1);},skip(){if(playback)finish(playback);},toggleClock(){if(!playback){overclock=!overclock;render(true);}},
     setBet(i){if(!playback&&BETS[Number(i)]!==undefined){betIndex=Number(i);render(true);}},profile(p){if(!playback&&Object.hasOwn(math.profiles,p))profile=p;},
     toggleAudio(){audio=!audio;const button=$('.construct-controls button[aria-pressed]');if(button){button.textContent=audio?'Audio on':'Audio off';button.setAttribute('aria-pressed',String(audio));}}};
 })();

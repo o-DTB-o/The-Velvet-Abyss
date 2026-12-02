@@ -78,15 +78,45 @@ const ConstructMath = (() => {
     }
     return {hits,marked,amount:hits.reduce((sum,hit)=>sum+hit.amount,0)};
   }
-  function createRound({rng=Math.random,profile='96.05',overclock=false,buy=0,config:conf=config,record=false}={}){
+  function createRound({rng=Math.random,profile='96.05',overclock=false,buy=0,config:conf=config,record=false,tilePrefix=''}={}){
     const variants=conf===config?strips:makeStrips(conf);
     const table=variants[profile]||variants['96.05'];
     const frames=[];
     const state={paid:0,base:0,bonus:0,left:buy,meter:0,converted:[],anomaly:1,trigger:0,spins:0,cascades:0,capped:false,profile};
-    const sample = (grid,stage,extra={})=>{
-      if(record)frames.push({stage,grid:grid.map(c=>c.slice()),ways:grid.reduce((n,c)=>n*c.length,1),
-        paid:state.paid,left:state.left,meter:state.meter,converted:state.converted.slice(),anomaly:state.anomaly,...extra});
+    let sequence=0;
+    let identities;
+    const nextId=()=>{
+      sequence++;
+      return tilePrefix?tilePrefix+'-'+sequence:sequence;
     };
+    function sample(grid,stage,extra={}){
+      if(!record)return;
+      const display=grid.map(col=>col.slice());
+      const tiles=identities.map(col=>col.slice());
+      if(stage==='Nudge'){
+        extra.nudges.forEach((move,reel)=>{
+          if(!move)return;
+          const from=extra.moves[reel];
+          for(const columns of [display,tiles]){
+            const col=columns[reel];
+            col.splice(move.row,0,col.splice(from,1)[0]);
+          }
+        });
+      }
+      const prior=frames.at(-1)?.tiles;
+      const motion=tiles.map((col,reel)=>{
+        const previous=prior?.[reel]||[];
+        const missing=col.filter(id=>!previous.includes(id)).length;
+        let entering=0;
+        return col.map((id,to)=>{
+          const row=previous.indexOf(id);
+          const from=row<0?entering++-missing:row;
+          return {id,from,to,fromRows:row<0?col.length:previous.length,toRows:col.length};
+        });
+      });
+      frames.push({stage,grid:display,tiles,motion,ways:grid.reduce((n,c)=>n*c.length,1),
+        paid:state.paid,left:state.left,meter:state.meter,converted:state.converted.slice(),anomaly:state.anomaly,...extra});
+    }
     function spin(feature){
       const draw=reel=>weighted(table[feature][reel],rng);
       let grid=Array.from({length:6},(_,reel)=>Array.from({length:4},()=>draw(reel)));
@@ -96,6 +126,7 @@ const ConstructMath = (() => {
         for(let reel=0;reel<6;reel++)if(rng()<chance){grid[reel][Math.floor(rng()*4)]=HARDLINE;scatter++;}
       }
       if(feature&&!grid.some(col=>col.includes(CACHE)))grid[Math.floor(rng()*6)][Math.floor(rng()*4)]=CACHE;
+      if(record)identities=grid.map(col=>col.map(nextId));
       const overrides=Array(6).fill(0);
       // A cache reveal is shared by all initial and refill caches in this spin.
       const revealed=Math.floor(rng()*12);
@@ -124,12 +155,17 @@ const ConstructMath = (() => {
               return column.map(()=>OVERRIDE);
             }
             let space=6-column.length;
-            return column.flatMap(id=>{
+            const expanded=[];
+            const next=column.flatMap((id,row)=>{
+              if(record)expanded.push(identities[reel][row]);
               if(id!==CACHE)return [id];
               const extra=Math.min(space,1+(rng()<.25));
               space-=extra;
+              if(record)for(let i=0;i<extra;i++)expanded.push(nextId());
               return Array(1+extra).fill(revealed);
             });
+            if(record)identities[reel]=expanded;
+            return next;
           });
           sample(grid,'Nudge & Expand',{feature,overrides:overrides.slice(),revealed});
         }
@@ -147,9 +183,14 @@ const ConstructMath = (() => {
         }
         sample(grid,'Code Purge',{feature,overrides:overrides.slice(),marked:[...result.marked]});
         grid=grid.map((column,reel)=>{
+          const survives=(_,row)=>!result.marked.has(reel*6+row);
+          const survivors=column.filter(survives);
+          const missing=column.length-survivors.length;
+          // An expanded reel outside the winning ways keeps its original nudge value.
+          if(!missing)return column;
           overrides[reel]=0;
-          const survivors=column.filter((_,c)=>!result.marked.has(reel*6+c));
-          return Array.from({length:column.length-survivors.length},()=>draw(reel)).concat(survivors);
+          if(record)identities[reel]=Array.from({length:missing},nextId).concat(identities[reel].filter(survives));
+          return Array.from({length:missing},()=>draw(reel)).concat(survivors);
         });
         sample(grid,'Gravity Drop',{feature,overrides:overrides.slice()});
         if(feature){

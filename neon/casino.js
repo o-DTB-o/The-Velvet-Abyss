@@ -25,6 +25,11 @@ function neonMountFloor(markup) {
   const focused = document.activeElement;
   const restoreControl = sameRoom && stage.contains(focused) ? focused.getAttribute('onclick') : null;
   if (!sameRoom) stage.scrollTop = 0;
+  if(sameRoom && stage.dataset.g==='construct'){
+    const liveScene=stage.querySelector('[data-construct-scene]');
+    const nextScene=nextStage.querySelector('[data-construct-scene]');
+    if(liveScene && nextScene)nextScene.replaceWith(liveScene);
+  }
   stage.dataset.g = nextStage.dataset.g;
   stage.replaceChildren(...nextStage.childNodes);
 
@@ -232,6 +237,7 @@ function casinoRefreshPage() {
       game.classList.add('casino-game');
       game.dataset.room=room;
       casinoAddContent(game,room);
+      if(room==='construct')Construct.syncScene();
       game.insertAdjacentHTML('beforeend',casinoReceipt(room));
     }
   }
