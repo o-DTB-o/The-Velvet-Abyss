@@ -13,7 +13,7 @@ with sync_playwright() as pw:
         page.set_default_timeout(7000)
         page.goto((root/'Velvet-Abyss-Neon-Edition.html').as_uri())
         page.get_by_role('button',name='Enter Casino',exact=True).click()
-        assert page.locator('.va-game-grid button').count()==10
+        assert page.locator('.va-game-grid button').count()==11
         assert page.locator('#va-bookmarks').is_visible()
         assert page.locator('#log').is_visible()
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
