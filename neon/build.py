@@ -20,7 +20,7 @@ if not base.exists():
     base = here.parent / 'rew/The Velvet Abyss.html'
 source = base.read_text()
 css = (here / 'neon.css').read_text() + '\n' + (here / 'casino.css').read_text()
-css += '\n' + (construct / 'table.css').read_text()
+css += '\n' + (construct / 'table.css').read_text() + '\n' + (here / 'motion.css').read_text()
 css += '\n:root{--construct-bunker:url(' + image_url(construct / 'bunker.webp') + ')}'
 for portrait in range(6):
     css += f'\n.construct-symbol.symbol-{portrait}' + '{--portrait:url(' + image_url(construct / f'portrait-{portrait}.webp') + ')}'
@@ -42,7 +42,37 @@ spin = spin.replace('const t = performance.now()', "const pace = !fs && casinoOp
 spin = spin.replace('900 + c * 280', '(900 + c * 280) * pace')
 spin = spin.replace(' + 380', ' + 380 * pace')
 spin = spin.replace('900 + 4 * 280 + (wc.length ? 850 : 350)', '(900 + 4 * 280 + (wc.length ? 850 : 350)) * pace')
+spin = spin.replace('setTimeout(() => { snd.', 'neonAccent(() => { snd.')
+spin = spin.replace('setTimeout(() => resolve(fs, r),', "neonTimedReveal('slots', () => resolve(fs, r),")
 source = source[:spin_start] + spin + source[spin_end:]
+
+def replace_once(old, new):
+    assert source.count(old) == 1, old
+    return source.replace(old, new, 1)
+
+# Only shorten phases that already have a selected result. Crash retains its live clock.
+source = replace_once('setTimeout(fsNext, win || e.sc', "neonTimedReveal('slots', fsNext, win || e.sc")
+source = replace_once('setTimeout(() => startFS(8 + (e.sc', "neonTimedReveal('slots', () => startFS(8 + (e.sc")
+source = replace_once("setTimeout(() => { SL.mode = 'grid'; st(); fsNext() ;}, 1600)",
+                      "neonTimedReveal('slots', () => { SL.mode = 'grid'; st(); fsNext() ;}, 1600)")
+source = replace_once('setTimeout(() => {    \nconst wd = WH[i];', "neonTimedReveal('slots', () => {    \nconst wd = WH[i];")
+source = replace_once('const u = Math.min(1, (now - W.s) / 4500);', 'const u = neonMotionReduced()?1:Math.min(1, (now - W.s) / 4500);')
+source = replace_once('PB2.balls.push(ball); setTimeout(() =>', "PB2.balls.push(ball); neonTimedReveal('plinko', () =>")
+source = replace_once('setTimeout(() => {    \nRW.a = (RW.v13Start', "neonTimedReveal('roul', () => {    \nRW.a = (RW.v13Start")
+source = replace_once('RW.s = 0; RW.last = r; let gross', 'RW.s = 0; RW.last = r; neonRouletteLand = performance.now(); let gross')
+source = replace_once("WZ.res = '';\n  setTimeout(() => {", "WZ.res = '';\n  neonTimedReveal('wheel', () => {")
+source = replace_once('setTimeout(()=>{if(id!==V13_sequence', 'neonCardLock(root,()=>{if(id!==V13_sequence')
+source = replace_once("const V13_REDUCED=matchMedia('(prefers-reduced-motion: reduce)');", 'const V13_REDUCED={get matches(){return neonMotionReduced();}};')
+source = replace_once("const V10_REDUCED=matchMedia('(prefers-reduced-motion: reduce)');", 'const V10_REDUCED={get matches(){return neonMotionReduced();}};')
+source = replace_once("if(surface && !matchMedia('(prefers-reduced-motion: reduce)').matches)", "if(surface && !neonMotionReduced())")
+burst_start = source.index('function burst(n = 45)')
+burst_end = source.index('\n', burst_start)
+burst = source[burst_start:burst_end]
+burst = burst.replace('for (let i', 'if(neonMotionReduced())return; for (let i', 1)
+burst = burst.replace('Math.random()', 'neonEffectsRandom()').replace('rnd(30)', 'Math.floor(neonEffectsRandom()*30)').replace('rnd(4)', 'Math.floor(neonEffectsRandom()*4)')
+burst = burst.replace("pick(['#ffd75e', '#3dff8c', '#ff4d4d', '#4db8ff'])", "['#ffd75e', '#3dff8c', '#ff4d4d', '#4db8ff'][Math.floor(neonEffectsRandom()*4)]")
+source = source[:burst_start] + burst + source[burst_end:]
+
 
 
 result = 'data.results[g]={...result,choice,returned};'
@@ -52,7 +82,7 @@ source = source.replace(result, result + '''
     trail[g] = [...(trail[g] || []).slice(-17), result.winner];
 ''', 1)
 
-script = '\n'.join(path.read_text() for path in (here / 'neon.js', here / 'casino.js', construct / 'engine.js', construct / 'table.js'))
+script = '\n'.join(path.read_text() for path in (here / 'neon.js', here / 'casino.js', construct / 'engine.js', construct / 'table.js', here / 'motion.js'))
 script = script.replace('__CONSTRUCT_BUYS__', str(not options.disable_construct_buys).lower())
 # Settle through the existing ledger, with a room-specific ceiling after relic effects.
 quote = 'const r=v11Quote(res.base,game,mk);S.bank+=r.v;'

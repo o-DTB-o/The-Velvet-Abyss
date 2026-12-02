@@ -1,0 +1,68 @@
+/* A deep, mostly still scene. Light and rain avoid the ledger and HUD. */
+#screen > .neon-atmosphere{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0;opacity:0}
+#screen.neon-lobby-motion > .neon-atmosphere{opacity:.58}
+#screen > #hud,#screen > #view{position:relative;z-index:1}
+#screen .neon-atmosphere::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 68% 17%,#a457a340,transparent 56%),radial-gradient(ellipse at 22% 42%,#39749843,transparent 58%);
+  animation:neon-crt-breathe 8s ease-in-out infinite alternate
+}
+.neon-rain{position:absolute;inset:-34% 0 -15%;pointer-events:none;
+  background:repeating-linear-gradient(100deg,transparent 0 31px,#aaddf454 31px 32px,transparent 32px 79px),
+             repeating-linear-gradient(176deg,transparent 0 20px,#0b0a24 20px 145px);
+  background-blend-mode:darken;
+  mask-image:linear-gradient(90deg,black,transparent 28%,transparent 65%,black);
+  animation:neon-rain-fall 1.5s linear infinite
+}
+.neon-rain-far{opacity:.24;animation-duration:2.6s}
+.neon-rain-near{opacity:.14;background-size:131px 218px,auto;animation-delay:-.42s}
+#view :is(.neon-entry .va-entry-top,.va-lobby-hero)::after{
+  content:'';position:absolute;inset:-22% 0 -16%;pointer-events:none;z-index:-1;
+  background:repeating-linear-gradient(101deg,transparent 0 34px,#e4bcff77 34px 35px,transparent 35px 91px),
+    repeating-linear-gradient(0deg,#18152a99 0 68px,transparent 68px 87px);
+  background-blend-mode:darken;
+  animation:neon-rain-fall 2.1s linear infinite;opacity:.26;
+  mask-image:linear-gradient(90deg,#000 9%,transparent 28%,transparent 73%,#000 91%)
+}
+#view :is(.va-lobby .va-wordmark,.neon-entry #logo strong){animation:neon-sign-breathe 7s ease-in-out infinite alternate}
+@keyframes neon-rain-fall{to{transform:translate(-15px,145px)}}
+@keyframes neon-crt-breathe{from{opacity:.24}to{opacity:.62}}
+@keyframes neon-sign-breathe{0%,100%{filter:brightness(.91)}55%{filter:brightness(1.12)}}
+#view .va-stage,#view .va-slot-display,#view .va-armory,#view .va-slot-banner{position:relative}
+.neon-event{position:absolute;inset:0;z-index:4;pointer-events:none}
+.neon-event-signal{
+  background:linear-gradient(180deg,transparent 39%,#b197eb34 47%,#c9fff493 50%,#9b7bd550 51%,transparent 58%);
+  animation:neon-signal .31s ease-out both
+}
+.neon-event-win,.neon-event-big,.neon-event-bonus{
+  border:1px solid #f8bc7480;box-shadow:inset 0 0 23px #ffae5560;animation:neon-result .60s ease-out both
+}
+.neon-event-big,.neon-event-bonus{border-color:#ffd889;box-shadow:inset 0 0 38px #ffae5590;animation-duration:.88s}
+.neon-event-floor{
+  display:grid;align-content:start;justify-content:center;padding-top:11px;
+  background:linear-gradient(#aa7cc846,transparent 44%);animation:neon-result 1.55s ease-out both
+}
+.neon-event-floor span{background:#160e2e;border:1px solid #dfb7fa;color:#fff1c4;padding:7px 12px;font:800 12px/1.25 Consolas,monospace;letter-spacing:.13em}
+@keyframes neon-signal{from{opacity:0;transform:translateY(-28%)}28%{opacity:.8}to{opacity:0;transform:translateY(43%)}}
+@keyframes neon-result{0%,100%{opacity:0}26%,40%{opacity:1}}
+#app[data-motion=off] #view :is(.neon-entry .va-entry-top,.va-lobby-hero)::after,
+#app[data-motion=off] #view :is(.va-lobby .va-wordmark,.neon-entry #logo strong){animation:none}
+#app[data-crt=off] .neon-atmosphere::before,#screen.noscan .neon-atmosphere::before{display:none}
+#view #neon-skip-reveal{color:#fff1bd;border-color:#aa835b}
+#view #neon-skip-reveal[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){
+ .neon-atmosphere::before,.neon-rain,.neon-event,
+ #view :is(.neon-entry .va-entry-top,.va-lobby-hero)::after,
+ #view :is(.va-lobby .va-wordmark,.neon-entry #logo strong){animation:none!important}
+ .neon-event{display:none}
+}
+#app[data-motion=off] .neon-atmosphere::before,
+#app[data-motion=off] .neon-rain,
+#app[data-motion=off] .neon-event{animation:none;opacity:0}
+#app[data-motion=off] #screen:is(.shake,.glitch){animation:none}
+@media(prefers-reduced-motion:reduce){#screen:is(.shake,.glitch){animation:none!important}}
+#view :is(.va-card,.v10-bigcard):has(.neon-card-reveal-back){position:relative}
+.neon-card-reveal-back{position:absolute;inset:2px;z-index:2;pointer-events:none;border:1px solid #a990d8;border-radius:3px;
+ background:repeating-conic-gradient(#552d79 0 25%,#85519c 0 50%) 0 0/10px 10px;transform:scaleX(-1)}
+#app[data-cards=circuit] .neon-card-reveal-back{background:repeating-linear-gradient(90deg,#153b43 0 3px,#398b86 3px 5px,#18313b 5px 11px)}
+#app[data-cards=chevron] .neon-card-reveal-back{background:repeating-linear-gradient(135deg,#583048 0 4px,#a36e63 4px 7px,#532b54 7px 12px)}

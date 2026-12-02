@@ -237,13 +237,8 @@ function casinoRefreshPage() {
   }
   if(previous!==route){
     if(previous!==undefined)root.scrollTop=0;
-    const hasNewFloor=view==='shop';
-    if(casinoOptions.motion!=='off'&&!casinoMotionPreference.matches){
-      const surface=stage||root.firstElementChild;
-      surface?.animate([{opacity:.5,clipPath:'inset(0 0 12% 0)'},{opacity:1,clipPath:'inset(0)'}],
-        {duration:hasNewFloor?290:170,easing:'ease-out'});
-    }
   }
+  neonMotionPage(route);
 }
 
 // Changing volume switches changes the corresponding original audio channel.
