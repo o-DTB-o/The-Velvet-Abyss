@@ -13,18 +13,17 @@ with sync_playwright() as pw:
         page.set_default_timeout(7000)
         page.goto((root/'Velvet-Abyss-Neon-Edition.html').as_uri())
         page.get_by_role('button',name='Enter Casino',exact=True).click()
-        assert page.locator('.va-game-grid button').count()==11
+        assert page.locator('.va-game-grid button').count()==12
         assert page.locator('#va-bookmarks').is_visible()
         assert page.locator('#log').is_visible()
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
-        for room in ['slots','bj','roul','crash','plinko','mines','hilo','wheel','sicbo','baccarat']:
+        for room in ['slots','construct','keno','bj','roul','crash','plinko','mines','hilo','wheel','sicbo','baccarat']:
             page.locator('.va-game-grid .va-'+room).click()
             assert page.locator('.va-stage').get_attribute('data-g')==room
             if room=='slots':
-                page.get_by_role('button',name='PAYTABLE',exact=True).click()
-                assert page.locator('.v14-pay-grid button').count()==25
-                page.locator('.v14-pay-grid button').last.click()
-                page.locator('.v14-pay-window').get_by_role('button',name='CLOSE',exact=True).click()
+                page.get_by_role('button',name='Paytable',exact=True).click()
+                assert page.locator('.ns-manual details div').count()==64
+                page.locator('.win95').last.get_by_role('button',name='Close',exact=True).click()
                 page.screenshot(path=root/f'slots-{width}.jpg',type='jpeg',quality=82)
             page.locator('nav.va-nav').get_by_role('button',name='Casino Floor',exact=True).click()
         page.screenshot(path=root/f'lobby-{width}.jpg',type='jpeg',quality=82)

@@ -69,7 +69,7 @@ render=function(...args){
   if(view==='floor' && tab!=='deck'){
     const room=$('#view .va-stage[data-g]');
     if(room)room.querySelector(':scope > h3').hidden=true;
-    if(room && !room.querySelector('.v10-banner,.va-slot-banner,.satin-table header,.construct-table')){
+    if(room && !room.querySelector('.v10-banner,.va-slot-banner,.satin-table header,.construct-table,.ns-scene')){
       const body=room.querySelector('.va-game-body');
       body?.insertAdjacentHTML('afterbegin','<header class="neon-gamehead"><small>The Velvet Abyss</small><b>'+vaEsc(NEON_TITLES[tab])+'</b></header>');
     }

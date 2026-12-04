@@ -4,7 +4,7 @@ function runSystems(){
 }
 function streamSeed(channel){
   const state=runSystems();
-  let value=state.streams[channel] ?? (state.seed ^ (channel==='shop'?0x7a9516:channel==='construct'?0x32cc490:channel==='wheel'?0x57af10:channel==='keno'?0x48db71:0x91ae34));
+  let value=state.streams[channel] ?? (state.seed ^ (channel==='shop'?0x7a9516:channel==='construct'?0x32cc490:channel==='nightshift'?0x1b02ad:channel==='wheel'?0x57af10:channel==='keno'?0x48db71:0x91ae34));
   value=(value+0x6d2b79f5)>>>0;
   state.streams[channel]=value;
   return value;
@@ -81,7 +81,7 @@ vaNavBar=function(){return originalNav().replace('Casino controls\">','Casino co
 const originalReceipt=casinoReceipt;
 casinoReceipt=function(room){
   const q=VA_history.find(r=>r.game===room);
-  return originalReceipt(room).slice(0,-6)+(q?'<details class="round-slip"><summary>Round #'+q.id+' receipt · '+fmt(q.net)+'</summary>Stake '+fmt(q.stake)+' · Award '+fmt(q.returned)+' · Adjustments '+fmt(q.adjustments)+' · Closing balance '+fmt(q.before+q.net)+(q.inputs?.length?' · '+q.inputs.map(vaEsc).join(' → '):'')+(q.game==='roul'&&q.pocket!=null?' · Pocket '+q.pocket:'')+(q.broadcast?' · '+(room==='wheel'?'Sector '+(q.broadcast.sector+1):q.broadcast.hits+' hits · packets '+q.broadcast.draw.join(' '))+' · '+q.broadcast.mult+'×':'')+(q.replay?' · '+q.replay.cascades+ ' cascades <button onclick="reviewConstruct('+q.id+')">Review cascades</button>' :'')+'</details>':'')+'</div>';
+  return originalReceipt(room).slice(0,-6)+(q?'<details class="round-slip"><summary>Round #'+q.id+' receipt · '+fmt(q.net)+'</summary>Stake '+fmt(q.stake)+' · Award '+fmt(q.returned)+' · Adjustments '+fmt(q.adjustments)+' · Closing balance '+fmt(q.before+q.net)+(q.inputs?.length?' · '+q.inputs.map(vaEsc).join(' → '):'')+(q.game==='roul'&&q.pocket!=null?' · Pocket '+q.pocket:'')+(q.shift?' · '+q.shift.boards.map((b,i)=>(i===3?'Dividend':'Dispatch '+(i+1))+': '+b.lines.length+' lines').join(' / '):'')+(q.broadcast?' · '+(room==='wheel'?'Sector '+(q.broadcast.sector+1):q.broadcast.hits+' hits · packets '+q.broadcast.draw.join(' '))+' · '+q.broadcast.mult+'×':'')+(q.replay?' · '+q.replay.cascades+ ' cascades <button onclick="reviewConstruct('+q.id+')">Review cascades</button>' :'')+'</details>':'')+'</div>';
 };
 function audioScale(mode){return mode==='off'?0:mode==='quiet'?.32:1;}
 let roomDrone;

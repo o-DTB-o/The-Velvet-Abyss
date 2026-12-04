@@ -122,7 +122,7 @@ function casinoReceipt(room) {
   const net = recent ? (recent.net > 0 ? '+' : recent.net < 0 ? '−' : '')+fmt(Math.abs(recent.net)) : '—';
   return '<div class="casino-receipt"><span class="casino-state">'+state+'</span>'+
     '<span>Balance <b>'+fmt(S.bank)+'</b></span>'+
-    '<span>Stake <b>'+fmt(current?.stake ?? (room==='construct'?Construct.stake():room==='roul'?rTot():room==='slots'?(S.fsp?S.fspBet||250:BETS[BI]):bt(room)))+'</b></span>'+
+    '<span>Stake <b>'+fmt(current?.stake ?? (room==='construct'?Construct.stake():room==='roul'?rTot():room==='slots'?NightShift.stake():bt(room)))+'</b></span>'+
     '<span>Last return <b>'+(recent?fmt(recent.returned):'—')+'</b></span>'+
     '<span>Last net <b class="'+(recent?.net<0?'casino-down':'casino-up')+'">'+net+'</b></span></div>';
 }
