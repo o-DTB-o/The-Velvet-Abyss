@@ -1,0 +1,20 @@
+#app #view .va-tile{background-image:linear-gradient(0deg,#080511fa 2%,#10091cad 54%,#08051128),var(--room-art);background-size:cover;background-position:center}
+#app #view .va-stage .casino-toolbar{background-image:linear-gradient(90deg,#0d091ce6,transparent 55%,#110a1bbd),var(--room-art);background-size:cover;background-position:center 48%;min-height:clamp(45px,7vh,76px);text-shadow:0 1px 4px black}
+.operations{display:inline-flex;align-items:center;gap:5px;color:#9affd4;font:12px monospace}
+#app .operations button:disabled{opacity:1;color:#b8ffd4}
+.round-slip{flex-basis:100%;color:#cce6df;line-height:1.6}.round-slip summary{cursor:pointer}
+#view:has(.operations) .va-tile.job-target{outline:2px solid #76ffd6}
+#app[data-pin=relic] .operations span{order:-1;color:#ffc887}
+#app #view .va-stage:not([data-g=deck]) .casino-game{background:linear-gradient(90deg,#100c1fc9,#100b1ff5 30%,#100b1ff5 70%,#100c1fbf),var(--room-art) center/cover}
+#app[data-motion=system] .job-target{animation:job-marquee 3s ease-in-out infinite}
+@keyframes job-marquee{50%{box-shadow:0 0 12px #76ffd699}}
+@media(prefers-reduced-motion:reduce){#app .job-target{animation:none}}
+@media(max-width:650px){
+ #app[data-log-size=compact] .va-wire #log{max-height:3em;min-height:2em}
+ #app[data-logsize=compact] .va-wire #log{max-height:3em;min-height:2em}
+}
+#app #view .va-stage :is(.v10-banner,.va-slot-banner,.satin-table header,.neon-gamehead){background-image:linear-gradient(90deg,#0e0718aa,#0c071c44 60%,#0e071890),var(--room-art);background-size:cover;background-position:center 52%;text-shadow:0 2px 4px #130918}
+@media(prefers-reduced-motion:no-preference){
+ #app[data-motion=system] .casino-toolbar{animation:room-arrival .32s ease-out}
+ @keyframes room-arrival{from{filter:brightness(.7)}to{filter:brightness(1)}}
+}

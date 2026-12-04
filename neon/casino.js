@@ -25,6 +25,11 @@ function neonMountFloor(markup) {
   const focused = document.activeElement;
   const restoreControl = sameRoom && stage.contains(focused) ? focused.getAttribute('onclick') : null;
   if (!sameRoom) stage.scrollTop = 0;
+  if(sameRoom && stage.dataset.g==='construct'){
+    const liveScene=stage.querySelector('[data-construct-scene]');
+    const nextScene=nextStage.querySelector('[data-construct-scene]');
+    if(liveScene && nextScene)nextScene.replaceWith(liveScene);
+  }
   stage.dataset.g = nextStage.dataset.g;
   stage.replaceChildren(...nextStage.childNodes);
 
@@ -59,7 +64,7 @@ const CASINO_PICK_LABELS = {
   baccarat: ['Pays 1:1', 'Pays 0.95:1', 'Pays 8:1']
 };
 const CASINO_SETTINGS_KEY = 'velvet-abyss-neon-presentation';
-const casinoDefaults = { theme:'violet', cabinet:'phosphor', cards:'lattice', motion:'system', text:'normal', crt:'low', speed:'normal' };
+const casinoDefaults = { theme:'violet', cabinet:'phosphor', cards:'lattice', motion:'system', text:'normal', crt:'low', speed:'normal', ambience:'off', cues:'standard', musicLevel:'standard', logSize:'compact', pin:'contract' };
 let casinoOptions = {...casinoDefaults};
 try {
   const saved = JSON.parse(localStorage.getItem(CASINO_SETTINGS_KEY));
@@ -73,7 +78,7 @@ function casinoApplySettings() {
 }
 function casinoSettings() {
   const choices = {
-    theme: ['Browser trim', ['violet','teal','amber']],
+    pin:['Pinned readout',['contract','relic']], logSize:['Mobile log',['compact','expanded']], ambience:['Room ambience',['off','quiet','standard']], cues:['Game cues',['quiet','standard','off']], musicLevel:['Music volume',['quiet','standard','off']], theme: ['Browser trim', ['violet','teal','amber']],
     cabinet: ['Slot cabinet', ['phosphor','amber','ice']],
     cards: ['Card backs', ['lattice','circuit','chevron']],
     motion: ['Transitions', ['system','off']],
@@ -117,7 +122,7 @@ function casinoReceipt(room) {
   const net = recent ? (recent.net > 0 ? '+' : recent.net < 0 ? '−' : '')+fmt(Math.abs(recent.net)) : '—';
   return '<div class="casino-receipt"><span class="casino-state">'+state+'</span>'+
     '<span>Balance <b>'+fmt(S.bank)+'</b></span>'+
-    '<span>Stake <b>'+fmt(current?.stake ?? (room==='roul'?rTot():room==='slots'?(S.fsp?S.fspBet||250:BETS[BI]):bt(room)))+'</b></span>'+
+    '<span>Stake <b>'+fmt(current?.stake ?? (room==='construct'?Construct.stake():room==='roul'?rTot():room==='slots'?NightShift.stake():bt(room)))+'</b></span>'+
     '<span>Last return <b>'+(recent?fmt(recent.returned):'—')+'</b></span>'+
     '<span>Last net <b class="'+(recent?.net<0?'casino-down':'casino-up')+'">'+net+'</b></span></div>';
 }
@@ -126,13 +131,15 @@ function casinoAddContent(game,room) {
     const bins=pmult(PB2.n,PB2.rk);
     const ribbon=document.createElement('div');
     ribbon.className='casino-pockets';
+    const pitch=Math.min(40,640/bins.length);
+    ribbon.style.width=(100*bins.length*pitch/760)+'%';
     ribbon.setAttribute('aria-label','Pocket multipliers, left to right');
     const landings = bins.map((_,index)=>PB2.bf[index]||0);
     const lastPocket = landings.indexOf(Math.max(...landings));
     for(const [index,multiplier] of bins.entries()){
       const pocket=document.createElement('span');
       pocket.className=multiplier>=2?'premium':multiplier<1?'low':'even';
-      pocket.textContent=multiplier+'×';
+      pocket.textContent=mfmt(multiplier);
       pocket.title='Pocket '+(index+1)+' · '+fmt(multiplier*bt(room))+' base return';
       if(index===lastPocket && landings[index] && performance.now()-landings[index]<2700){
         pocket.classList.add('landed');
@@ -232,18 +239,14 @@ function casinoRefreshPage() {
       game.classList.add('casino-game');
       game.dataset.room=room;
       casinoAddContent(game,room);
+      if(room==='construct')Construct.syncScene();
       game.insertAdjacentHTML('beforeend',casinoReceipt(room));
     }
   }
   if(previous!==route){
     if(previous!==undefined)root.scrollTop=0;
-    const hasNewFloor=view==='shop';
-    if(casinoOptions.motion!=='off'&&!casinoMotionPreference.matches){
-      const surface=stage||root.firstElementChild;
-      surface?.animate([{opacity:.5,clipPath:'inset(0 0 12% 0)'},{opacity:1,clipPath:'inset(0)'}],
-        {duration:hasNewFloor?290:170,easing:'ease-out'});
-    }
   }
+  neonMotionPage(route);
 }
 
 // Changing volume switches changes the corresponding original audio channel.
@@ -323,5 +326,5 @@ vaLedger=function(){
   const receipt=game?.querySelector('.casino-receipt');
   if(!receipt)return;
   const markup=casinoReceipt(game.dataset.room);
-  if(receipt.outerHTML!==markup)receipt.outerHTML=markup;
+  if(receipt.outerHTML!==markup){const open=receipt.querySelector('details')?.open;receipt.outerHTML=markup;if(open)game.querySelector('details.round-slip')?.setAttribute('open','');}
 };

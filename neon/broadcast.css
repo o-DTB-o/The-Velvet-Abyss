@@ -1,0 +1,12 @@
+.broadcast-set{position:relative;isolation:isolate;width:100%;box-sizing:border-box;text-align:center;padding:10px;background:linear-gradient(#09061033,#140a1377),var(--room-art) center/cover;border:3px ridge #aa836b;color:#ffddad}
+.broadcast-set header{text-shadow:0 2px 5px #000,0 0 10px #000}.broadcast-set h2{font:bold italic clamp(26px,4vw,46px)/1 Georgia;margin:3px}.broadcast-set small,.broadcast-set output{font:700 12px monospace}
+.broadcast-wheel{width:min(41vh,330px,85%);margin:auto;filter:drop-shadow(0 6px 10px #000b)}.broadcast-wheel svg{display:block;width:100%;background:radial-gradient(circle,#432640 60%,transparent 61%)}.disc{transform-origin:120px 120px}.broadcast-wheel text{font:bold 11px monospace}
+.broadcast-set output{display:block;margin:auto;width:fit-content;background:#100e15ed;padding:5px 10px;color:#ffdfa4}
+.packet-board{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;max-width:510px;margin:12px auto;background:#091e20dd;padding:6px;border:3px ridge #658789}
+#view .packet-board button{min-width:0;min-height:33px;margin:0;padding:4px 1px;background:#0a2024;color:#83cdca;border:1px solid #437171;font:bold clamp(12px,2vw,19px) monospace}
+#view .packet-board button[aria-pressed=true]{background:#422c5c;color:white;border-color:#e1a2ff}
+#view .packet-board button.received{box-shadow:inset 0 -4px #54e4cb;color:white}
+#view .packet-board button.received[aria-pressed=true]{background:#187356;box-shadow:inset 0 0 12px #72ffd5}
+.broadcast-desk{text-align:center;padding:6px}.broadcast-desk p{font:12px monospace;color:#ffe2b1}.broadcast-desk button[aria-pressed=true]{outline:2px solid #e4ad68}.broadcast-go{margin:6px;background:#234b41!important;color:#effff0!important}
+@media(prefers-reduced-motion:no-preference){#app[data-motion=system] .received{animation:packet-arrive .25s ease-out}@keyframes packet-arrive{from{filter:brightness(2.8)}to{filter:brightness(1)}}}
+.packet-board{position:relative;overflow:hidden}.packet-pulse{position:absolute;top:0;left:0;width:6px;height:3px;background:#caffee;box-shadow:-4px 0 8px #78ffda;pointer-events:none}

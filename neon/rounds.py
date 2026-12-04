@@ -19,25 +19,8 @@ with sync_playwright() as pw:
     def receipt(game):
         page.wait_for_function("(game)=>VA_history[0]?.game===game",arg=game,timeout=18000)
         assert page.evaluate("S.played === 1 && VA_history[0].stake > 0")
-    room('slots')
-    click('spinSlots()')
-    # A randomly triggered bonus must be played before receipt settlement.
-    page.wait_for_function("VA_ARM || VA_history[0]?.game==='slots'")
-    if page.evaluate("!!VA_ARM"):
-        for i in range(3):click(f'vaPickCrate({i})')
-        click('vaArmContinue()')
-        page.wait_for_function("document.querySelector('.va-slot-banner')?.dataset.mode==='wheel'")
-    else:receipt('slots')
-    # Use an isolated browser session for timed bonus work to avoid stale callbacks.
-    page.reload()
-    room('slots')
-    page.evaluate("startFS(3)")
-    for i in range(3):click(f'vaPickCrate({i})')
-    click('vaArmContinue()')
-    page.wait_for_function("document.querySelector('.va-slot-banner')?.dataset.mode==='wheel'")
-    page.screenshot(path=root/'bonus-1440.jpg',type='jpeg',quality=79)
-    page.wait_for_function("document.querySelector('.va-slot-banner')?.dataset.mode==='free'",timeout=15000)
-    page.reload()
+    room('slots');click('NightShift.play()');receipt('slots')
+    assert len(page.evaluate('VA_last.shift.boards'))==3
     room('bj');click('bjDeal()')
     if page.evaluate("!!BJ?.offer"):click('vaBJInsurance(false)')
     if page.evaluate("!!BJ && !BJ.done"):click('bjAct(1)')
@@ -53,8 +36,8 @@ with sync_playwright() as pw:
     page.locator('.v10-actions button:not([disabled])').filter(has_text='HIGHER').first.click() if page.locator('.v10-actions button:not([disabled])').filter(has_text='HIGHER').count() else page.locator('.v10-actions button:not([disabled])').filter(has_text='LOWER').first.click()
     if page.evaluate("!!HL && !HL.over"):page.get_by_role('button',name='CASH OUT',exact=False).first.click()
     receipt('hilo')
-    room('wheel');click('spinWheel()');receipt('wheel')
+    room('wheel');page.evaluate('S.floor=2;render(true)');click('Broadcast.play()');receipt('wheel')
     room('roul');page.locator('.rt .rc').get_by_text('RED',exact=True).click();click('rSpin()');receipt('roul')
     assert not errors,errors
-    print('Slots, bonus wheel, free-spins mode, blackjack, Plinko, Crash, Mines, Hi-Lo, Wheel and Roulette exercised.')
+    print('Night Shift, blackjack, Plinko, Crash, Mines, Hi-Lo, Wheel and Roulette exercised.')
     browser.close()
