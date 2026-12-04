@@ -103,6 +103,15 @@ source=replace_once("if(c.id==='payload')done=", "if(c.id==='exit')done=q.game==
 source=replace_once("if(done){c.done=true;S.bank+=200;", "if(done){c.done=true;rewardJob();S.bank+=200;")
 source=source.replace('VA_current={id:++VA_round','VA_current={...roundStamp(),id:++VA_round')
 source=replace_once('function v11Quote(base,game,mk){base=Math.max(0,Math.round(base));const q=VA_current;', 'function v11Quote(base,game,mk,q=VA_current){base=Math.max(0,Math.round(base));')
+# Replace only the old painted backing. The existing peg, ball and pocket
+# renderer remains in charge of gameplay geometry for every row setting.
+plinko_start = source.index("  let g = x.createLinearGradient", source.index("const W = 760, H = 450, n = PB2.n"))
+plinko_end = source.index("  for (let r = 0; r < n; r++)", plinko_start)
+source = source[:plinko_start] + "  paintRelayGlass(x,n,dx,y0,rh,by);\n" + source[plinko_end:]
+plinko_panel = source.index("  const b = bt('plinko'), mx = M[0];", plinko_start)
+plinko_panel_end = source.index("  // V13: a guided collision sequence", plinko_panel)
+panel = source[plinko_panel:plinko_panel_end].replace("'#061428'", "'#150f1be8'").replace("'#1a7aff'", "'#977550'")
+source = source[:plinko_panel] + panel + source[plinko_panel_end:]
 result = 'data.results[g]={...result,choice,returned};'
 assert source.count(result) == 1
 source = source.replace(result, result + '''
@@ -110,7 +119,7 @@ source = source.replace(result, result + '''
     trail[g] = [...(trail[g] || []).slice(-17), result.winner];
 ''', 1)
 
-script = '\n'.join(path.read_text() for path in (here / 'neon.js', here / 'casino.js', construct / 'engine.js', construct / 'table.js', here / 'motion.js', here / 'progression.js', here / 'broadcast.js', here/'nightshift/engine.js', here/'nightshift/table.js', here/'studio/table.js'))
+script = '\n'.join(path.read_text() for path in (here / 'neon.js', here / 'casino.js', construct / 'engine.js', construct / 'table.js', here / 'motion.js', here / 'progression.js', here / 'broadcast.js', here/'nightshift/engine.js', here/'nightshift/table.js', here/'studio/table.js',here/'studio/plinko.js'))
 script = script.replace('__CONSTRUCT_BUYS__', str(not options.disable_construct_buys).lower())
 # Settle through the existing ledger, with a room-specific ceiling after relic effects.
 quote = 'const r=v11Quote(res.base,game,mk);S.bank+=r.v;'

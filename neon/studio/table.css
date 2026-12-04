@@ -12,3 +12,7 @@
 #app #view .v10-plinko .casino-pockets{box-sizing:border-box;max-width:100%;display:flex}
 @container(max-width:600px){.v10-playgrid{display:grid!important;grid-template-columns:minmax(0,1fr)!important}.v10-playgrid>*{min-width:0;max-width:100%;box-sizing:border-box}.v10-plinko .v10-side{display:flex;flex-wrap:wrap}.v10-plinko .v10-side>*{flex:1 1 135px}.casino-toolbar .studio-host i{flex-basis:40px;height:40px}}
 .ns-reel{position:relative;overflow:hidden}.ns-feed{position:absolute;inset:0 0 auto;display:grid;gap:2px;z-index:1;pointer-events:none}.ns-orders{text-align:center;color:#ffe199;font:bold 12px monospace}
+#app #view .v10-plinko #pb{background:#140e1a var(--room-art) center/100% 100% no-repeat;border:0!important;border-radius:0;box-shadow:none;object-fit:fill}
+#app #view .v10-plinko .v10-playfield{background:#151017;border:3px ridge #8a6c61;padding:3px}
+#app #view .v10-plinko .casino-pockets{align-self:center;gap:0;padding:0}
+#app #view .v10-plinko #pb{max-height:none!important;box-sizing:border-box;padding:0}

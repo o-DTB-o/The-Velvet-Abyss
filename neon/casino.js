@@ -131,13 +131,15 @@ function casinoAddContent(game,room) {
     const bins=pmult(PB2.n,PB2.rk);
     const ribbon=document.createElement('div');
     ribbon.className='casino-pockets';
+    const pitch=Math.min(40,640/bins.length);
+    ribbon.style.width=(100*bins.length*pitch/760)+'%';
     ribbon.setAttribute('aria-label','Pocket multipliers, left to right');
     const landings = bins.map((_,index)=>PB2.bf[index]||0);
     const lastPocket = landings.indexOf(Math.max(...landings));
     for(const [index,multiplier] of bins.entries()){
       const pocket=document.createElement('span');
       pocket.className=multiplier>=2?'premium':multiplier<1?'low':'even';
-      pocket.textContent=multiplier+'×';
+      pocket.textContent=mfmt(multiplier);
       pocket.title='Pocket '+(index+1)+' · '+fmt(multiplier*bt(room))+' base return';
       if(index===lastPocket && landings[index] && performance.now()-landings[index]<2700){
         pocket.classList.add('landed');
