@@ -44,7 +44,7 @@ with sync_playwright() as pw:
         page.wait_for_function('!vaActive()')
         page.evaluate("""()=>{startRun();S.bank=20000;S.quota=6500;advance();}""")
         page.get_by_text('The Icebox',exact=True).click()
-        assert page.get_by_text('FIREWALL 2 UNLOCKED',exact=True).count()==1
+        assert page.evaluate("view==='floor' && S.floor===1 && S.turns===13")
         assert not errors,errors
         print(width,'ambient and room effects, floor reveal, card skip, and equal roulette/plinko/wheel/slots settlements passed',flush=True)
         page.close()
