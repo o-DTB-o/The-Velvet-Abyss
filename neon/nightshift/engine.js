@@ -5,7 +5,7 @@ const NightMath=(()=>{
   for(let a=0;a<4;a++)for(let b=0;b<4;b++)for(let c=0;c<4;c++){
     lines.push([a,b,c,(a+b+c)%4,(a+2*b+c)%4]);
   }
-  const rates=[.1,.4,1.5];
+  const rates=[.075,.375,2.1];
   function board(rng,unit,rank,bonus){
     const grid=Array.from({length:5},()=>Array.from({length:4},()=>Math.floor(rng()*5)));
     const wins=[];

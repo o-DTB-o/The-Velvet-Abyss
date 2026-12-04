@@ -30,6 +30,9 @@ css += (here/'rooms.css').read_text()+(here/'broadcast.css').read_text()
 css += (here/'nightshift/table.css').read_text()
 for i in range(7):
     css += f'\n.ns-tile.art-{i}'+'{--ns-art:url('+image_url(here/'nightshift'/f'{i}.webp')+')}'
+css += (here/'studio/table.css').read_text()
+for host in ['iris','vic','kit']:
+    css += f'\n.studio-host.{host}'+'{--host:url('+image_url(here/'studio'/f'{host}.webp')+')}'
 art = here / 'arcade.webp'
 if art.exists():
     css += "\n:root{--neon-hero:url('data:image/webp;base64," + base64.b64encode(art.read_bytes()).decode() + "')}"
@@ -107,7 +110,7 @@ source = source.replace(result, result + '''
     trail[g] = [...(trail[g] || []).slice(-17), result.winner];
 ''', 1)
 
-script = '\n'.join(path.read_text() for path in (here / 'neon.js', here / 'casino.js', construct / 'engine.js', construct / 'table.js', here / 'motion.js', here / 'progression.js', here / 'broadcast.js', here/'nightshift/engine.js', here/'nightshift/table.js'))
+script = '\n'.join(path.read_text() for path in (here / 'neon.js', here / 'casino.js', construct / 'engine.js', construct / 'table.js', here / 'motion.js', here / 'progression.js', here / 'broadcast.js', here/'nightshift/engine.js', here/'nightshift/table.js', here/'studio/table.js'))
 script = script.replace('__CONSTRUCT_BUYS__', str(not options.disable_construct_buys).lower())
 # Settle through the existing ledger, with a room-specific ceiling after relic effects.
 quote = 'const r=v11Quote(res.base,game,mk);S.bank+=r.v;'

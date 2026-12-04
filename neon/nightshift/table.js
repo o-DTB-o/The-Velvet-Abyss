@@ -6,6 +6,16 @@ const NightShift=(()=>{
   let round=null;
   function data(){return S.nightShift ||= {stake:30,progress:0,volume:0,last:null};}
   function stake(){return S.fsp&&S.floor!==6?S.fspBet||250:data().stake;}
+  // A floor-funded service contract is separate from reel winnings and relic boosts.
+  function jobsLeft(){
+    const d=data();
+    return S.floor<3?4-(d.jobFloor===S.floor?d.jobs||0:0):0;
+  }
+  function signoff(){
+    const d=data();
+    if(d.jobFloor!==S.floor){d.jobFloor=S.floor;d.jobs=0;}
+    d.jobs++;S.bank+=300;
+  }
   function setStake(n){if(!vaActive()&&stakes.includes(n)&&!S.fsp){data().stake=n;render(true);}}
   function face(id,rank){return id===4?rank+3:id;}
   function reels(frame){
@@ -20,13 +30,16 @@ const NightShift=(()=>{
     const points=NightMath.lines[win.index].slice(0,win.length).map((y,x)=>(10+x*20)+','+(12.5+y*25)).join(' ');
     return '<svg class="ns-trace" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="'+points+'" fill="none" stroke="#ffda7a" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>';
   }
+  function choiceButtons(){
+    return '<strong>Switchboard charged</strong><button onclick="NightShift.route(false)">Take '+fmt(round.safe)+' guaranteed</button><button onclick="NightShift.route(true)">Run blackout board · variable payout</button>';
+  }
   function panel(){
-    const d=data(),f=round?.frames[round.i]||d.last?.frame||{grid:blank,wins:[],rank:1};
+    const d=data(),f=(round?.choosing?round.frames[2]:round?.frames[round.i])||d.last?.frame||{grid:blank,wins:[],rank:1};
     const amount=stake(),progress=round?Math.min(12,round.start+round.i+1):d.progress;
     return '<div class="game ns-game"><section class="ns-scene"><header><small>VELVET MUNICIPAL TELEPHONE • SERVICE CHANNEL 09</small><h2>Night Shift</h2></header><div class="ns-cabinet"><div class="ns-label"><b>64 LINES</b><b data-ns-stage>'+ (f.bonus?'BLACKOUT DIVIDEND':'AFTER-HOURS EXCHANGE')+'</b></div><div class="ns-grid">'+reels(f)+trace(f.wins[0])+'</div><div class="ns-readout" aria-live="polite">'+(round?roundLabel(f):d.last?d.last.message:'One shift buys three boards and uses one turn.')+'</div></div></section>'+
       '<div class="ns-meter"><b>Switchboard</b> <progress max="12" value="'+progress+'"></progress> '+progress+'/12 · '+(S.floor===6?'Echo Ban':names[Math.min(6,4+Math.floor(progress/4))])+'</div>'+
-      '<div class="ns-desk"><button onclick="NightShift.help()">Paytable</button>'+stakes.map(n=>'<button aria-pressed="'+(amount===n)+'" '+(round||S.fsp?'disabled':'')+' onclick="NightShift.setStake('+n+')">'+fmt(n)+'</button>').join('')+
-      (round?'<button onclick="NightShift.finish()">Show result</button>':'<button class="ns-start" '+((S.fsp&&S.floor!==6)||S.turns&&S.bank>=amount?'':'disabled')+' onclick="NightShift.play()">'+(S.fsp&&S.floor!==6?'Use stored shift':'Work shift · '+fmt(amount))+'</button>')+'</div></div>';
+      '<div class="ns-orders">'+(jobsLeft()?jobsLeft()+' paid service calls left · +$300 per paid shift':'Service contract closed for this floor')+'</div><div class="ns-desk"><button onclick="NightShift.help()">Paytable</button>'+stakes.map(n=>'<button aria-pressed="'+(amount===n)+'" '+(round||S.fsp?'disabled':'')+' onclick="NightShift.setStake('+n+')">'+fmt(n)+'</button>').join('')+
+      (round?.choosing?choiceButtons():round?'<button onclick="NightShift.finish()">Show result</button>':'<button class="ns-start" '+((S.fsp&&S.floor!==6)||S.turns&&S.bank>=amount?'':'disabled')+' onclick="NightShift.play()">'+(S.fsp&&S.floor!==6?'Use stored shift':'Work shift · '+fmt(amount))+'</button>')+'</div></div>';
   }
   function roundLabel(f){
     const first=f.wins[0];
@@ -35,6 +48,7 @@ const NightShift=(()=>{
   function show(){
     if(!round)return;
     const f=round.frames[round.i];
+    if(f.bonus&&!round.route){pickRoute();return;}
     const grid=document.querySelector('.ns-grid');
     if(!grid){finish();return;}
     grid.innerHTML=reels(f)+trace(f.wins[0]);
@@ -48,6 +62,15 @@ const NightShift=(()=>{
     const step=Math.min(12,round.start+round.i+1);
     meter.innerHTML='<b>Switchboard</b> <progress max="12" value="'+step+'"></progress> '+step+'/12 · '+names[f.rank+3];
     grid.querySelectorAll('.ns-reel').forEach((el,i)=>{
+      if(!low){
+        const strip=document.createElement('div');strip.className='ns-feed';
+        for(let j=0;j<8;j++){
+          const tile=document.createElement('div');tile.className='ns-tile art-'+((i*3+j+round.i)%7);strip.append(tile);
+        }
+        el.append(strip);
+        const feed=strip.animate([{transform:'translateY(-50%)'},{transform:'translateY(0)'}],{duration:duration*.55+i*tick,easing:'cubic-bezier(.15,.2,.2,1)'});
+        feed.onfinish=()=>strip.remove();
+      }
       if(!low)el.animate([{transform:'translateY(-20%)',filter:'blur(4px)',opacity:.15},{transform:'translateY(2%)',offset:.82},{transform:'translateY(0)',opacity:1}],{duration:duration*.5,delay:i*tick,fill:'backwards',easing:'ease-out'});
       round.timers.push(setTimeout(()=>beep(140+38*i,.032,'triangle',.035),low?0:i*tick));
     });
@@ -67,28 +90,50 @@ const NightShift=(()=>{
       VA_current={...roundStamp(),id:++VA_round,game:'slots',stake:0,before:S.bank,credit:0,adjust:0};
       S.fsp--;
     }else if(!pay(cost))return;
-    const d=data(),seed=streamSeed('nightshift');
-    round={...NightMath.shift(replayRandom(seed),cost,d.progress,d.volume,S.floor===6),start:d.progress,i:0,timers:[],cost,seed,free};
+    const d=data(),service=!free&&jobsLeft()>0,seed=streamSeed('nightshift');
+    round={...NightMath.shift(replayRandom(seed),cost,d.progress,d.volume,S.floor===6),start:d.progress,i:0,timers:[],cost,seed,free,service,safe:Math.round((d.volume+cost)/4)};
     busy=true;render(true);show();
+  }
+  function pickRoute(){
+    if(!round||round.choosing)return;
+    round.choosing=true;
+    round.timers.forEach(clearTimeout);
+    const desk=document.querySelector('.ns-desk');
+    desk.innerHTML=choiceButtons();
+    document.querySelector('.ns-readout').textContent='The power is yours. Bank the settlement or energise one final board.';
+    document.querySelector('.ns-scene').classList.add('ns-blackout');
+  }
+  function route(risk){
+    if(!round?.choosing)return;
+    round.choosing=false;round.route=risk?'board':'cash';
+    if(!risk){
+      round.base=Math.round(round.frames.slice(0,-1).reduce((sum,f)=>sum+f.value,0)+round.safe);
+      round.frames.pop();finish();return;
+    }
+    round.i=round.frames.length-1;
+    document.querySelector('.ns-desk').innerHTML='<button onclick="NightShift.finish()">Show result</button>';
+    show();
   }
   function finish(){
     if(!round)return;
+    if(round.frames.at(-1).bonus&&!round.route){pickRoute();return;}
     const r=round;round=null;r.timers.forEach(clearTimeout);
     const d=data();d.progress=r.progress;d.volume=r.volume;
     if(!S.fsp)S.fspBet=0;
     const credit=r.base?award({base:r.base},'slots','V'):0;
     charge('V');
-    const bonus=r.frames.some(f=>f.bonus);
-    const message=(bonus?'Blackout dividend included · ':'Shift closed · ')+fmt(credit)+' returned';
+    const bonus=!!r.route;
+    if(r.service)signoff();
+    const message=(r.route==='cash'?'Guaranteed settlement included · ':bonus?'Blackout dividend included · ':'Shift closed · ')+fmt(credit)+' returned'+(r.service?' · service fee +$300':'');
     d.last={frame:r.frames.at(-1),message};
-    VA_current.shift={seed:r.seed,cost:r.cost,bonus,boards:r.frames.map(f=>({lines:f.wins.map(w=>w.index+1),value:f.value}))};
+    VA_current.shift={seed:r.seed,cost:r.cost,bonus,route:r.route,service:r.service?300:0,boards:r.frames.map(f=>({lines:f.wins.map(w=>w.index+1),value:f.value}))};
     log('NIGHT SHIFT · '+message,credit>r.cost?'w':'l');
     busy=false;vaSettle();render(true);
   }
   function help(){
-    win95('Night Shift · Service manual','<div class="ns-manual"><b>Three boards. One stake. One turn.</b><p>Each board uses one third of your shift stake. All 64 fixed paths pay for 3, 4 or 5 identical symbols from reel one. Each line pays its longest match: 0.10×, 0.40× or 1.50× the board stake.</p><p>Every four dispatches your pager becomes a workstation, then an exchange. Equipment lines pay 1×, 2×, then 3× their usual value. Other symbols keep their value.</p><p>After 12 dispatches, Blackout Dividend gives one exchange-tier board at 5.5× the average board stake invested in that cycle. It can pay zero. Progress follows your run across tables and floors. Echo Ban suppresses the dividend.</p><details><summary>Inspect all 64 routes</summary>'+NightMath.lines.map((p,i)=>'<div>#'+(i+1)+' · '+p.map(y=>y+1).join(' → ')+'</div>').join('')+'</details></div>',['Close'],()=>{},'');
+    win95('Night Shift · Service manual','<div class="ns-manual"><b>Three boards. One stake. One turn.</b><p>Each board uses one third of your shift stake. All 64 fixed paths pay for 3, 4 or 5 identical symbols from reel one. Each line pays its longest match: 0.075×, 0.375× or 2.10× the board stake.</p><p>Every four dispatches your pager becomes a workstation, then an exchange. Equipment lines pay 1×, 2×, then 3× their usual value. Other symbols keep their value.</p><p>On floors 1–3, each of the first four paid shifts also earns a $300 service fee. After 12 dispatches, take a guaranteed settlement of 3× the cycle’s average board stake, or route power to an exchange-tier board at 5.5× that stake. The board can pay zero. Progress follows your run across tables and floors. Echo Ban suppresses the dividend.</p><details><summary>Inspect all 64 routes</summary>'+NightMath.lines.map((p,i)=>'<div>#'+(i+1)+' · '+p.map(y=>y+1).join(' → ')+'</div>').join('')+'</details></div>',['Close'],()=>{},'');
   }
-  return {panel,play,finish,setStake,stake,help};
+  return {panel,play,finish,route,setStake,stake,help};
 })();
 NEON_TITLES.slots='Night Shift';
 Object.assign(VA_GAMES.find(g=>g[0]==='slots'),{1:'Night Shift',2:'▦',3:'Starter slot · three dispatches per turn'});

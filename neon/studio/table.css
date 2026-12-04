@@ -1,0 +1,14 @@
+#app #view .va-stage:not([data-g=deck]){container-type:inline-size;min-width:0}
+#app #view .casino-game{box-sizing:border-box;max-width:100%;min-width:0}
+#app #view .studio-host{flex-basis:100%;display:flex;align-items:center;gap:8px;background:linear-gradient(90deg,#100d1de6,#140c1acc,transparent);padding:3px 6px;text-shadow:0 1px 3px black}
+#view .casino-toolbar{flex-wrap:wrap}
+.studio-host i{display:block;flex:0 0 55px;height:55px;background-image:var(--host);background-position:0 0;background-size:400% 100%;border:1px solid #aa899d;image-rendering:auto}
+.studio-host small{color:#eab780;font:bold 10px monospace;text-transform:uppercase}.studio-host p{margin:2px 0;color:#fff0dd;font:13px/1.3 Georgia}
+@media(prefers-reduced-motion:no-preference){#app[data-motion=system] .studio-host i{animation:host-line 1.1s step-end,host-idle 5s 1.1s step-end infinite}}
+@keyframes host-line{15%,50%{background-position:66.666% 0}30%,70%{background-position:0 0}85%{background-position:100% 0}}
+@keyframes host-idle{90%{background-position:33.333% 0}93%{background-position:0 0}}
+#app #view .v10-plinko .v10-playfield{display:flex!important;flex-direction:column;align-items:stretch;min-width:0;width:100%;box-sizing:border-box}
+#app #view .v10-plinko #pb{display:block;width:100%!important;max-width:100%!important;height:auto!important;min-width:0;aspect-ratio:760/450}
+#app #view .v10-plinko .casino-pockets{box-sizing:border-box;max-width:100%;display:flex}
+@container(max-width:600px){.v10-playgrid{display:grid!important;grid-template-columns:minmax(0,1fr)!important}.v10-playgrid>*{min-width:0;max-width:100%;box-sizing:border-box}.v10-plinko .v10-side{display:flex;flex-wrap:wrap}.v10-plinko .v10-side>*{flex:1 1 135px}.casino-toolbar .studio-host i{flex-basis:40px;height:40px}}
+.ns-reel{position:relative;overflow:hidden}.ns-feed{position:absolute;inset:0 0 auto;display:grid;gap:2px;z-index:1;pointer-events:none}.ns-orders{text-align:center;color:#ffe199;font:bold 12px monospace}

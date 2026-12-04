@@ -17,7 +17,7 @@ with sync_playwright() as p:
         page.evaluate("vaNavigate('deck');vaNavigate('slots')")
         for i in range(3):
             page.locator('.ns-start').click()
-            page.evaluate('NightShift.finish();NightShift.finish()')
+            page.evaluate('NightShift.finish();NightShift.route(true);NightShift.finish();NightShift.finish()')
         assert page.evaluate("VA_history.length===4 && VA_last.shift.bonus && VA_last.shift.boards.length===4 && S.turns===8 && S.nightShift.progress===0")
         page.evaluate('S.fsp=1;S.fspBet=100;render(true);NightShift.play();NightShift.finish()')
         assert page.evaluate('VA_last.stake===0 && S.turns===8 && !S.fsp')
