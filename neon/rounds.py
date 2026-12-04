@@ -53,7 +53,7 @@ with sync_playwright() as pw:
     page.locator('.v10-actions button:not([disabled])').filter(has_text='HIGHER').first.click() if page.locator('.v10-actions button:not([disabled])').filter(has_text='HIGHER').count() else page.locator('.v10-actions button:not([disabled])').filter(has_text='LOWER').first.click()
     if page.evaluate("!!HL && !HL.over"):page.get_by_role('button',name='CASH OUT',exact=False).first.click()
     receipt('hilo')
-    room('wheel');click('spinWheel()');receipt('wheel')
+    room('wheel');page.evaluate('S.floor=2;render(true)');click('Broadcast.play()');receipt('wheel')
     room('roul');page.locator('.rt .rc').get_by_text('RED',exact=True).click();click('rSpin()');receipt('roul')
     assert not errors,errors
     print('Slots, bonus wheel, free-spins mode, blackjack, Plinko, Crash, Mines, Hi-Lo, Wheel and Roulette exercised.')
