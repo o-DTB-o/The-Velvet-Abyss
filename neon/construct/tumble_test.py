@@ -16,6 +16,7 @@ with sync_playwright() as pw:
             page.get_by_role('button',name='Enter Casino',exact=True).click()
             page.locator('.va-tile.va-construct').click()
             page.evaluate("""mode=>{
+              runSystems().seed=60;runSystems().streams={};
               casinoSet('speed',mode==='quick'?'quick':'normal');
               const original=ConstructMath.createRound;
               ConstructMath.createRound=options=>{

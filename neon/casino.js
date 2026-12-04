@@ -64,7 +64,7 @@ const CASINO_PICK_LABELS = {
   baccarat: ['Pays 1:1', 'Pays 0.95:1', 'Pays 8:1']
 };
 const CASINO_SETTINGS_KEY = 'velvet-abyss-neon-presentation';
-const casinoDefaults = { theme:'violet', cabinet:'phosphor', cards:'lattice', motion:'system', text:'normal', crt:'low', speed:'normal' };
+const casinoDefaults = { theme:'violet', cabinet:'phosphor', cards:'lattice', motion:'system', text:'normal', crt:'low', speed:'normal', ambience:'off', cues:'standard', musicLevel:'standard', logSize:'compact', pin:'contract' };
 let casinoOptions = {...casinoDefaults};
 try {
   const saved = JSON.parse(localStorage.getItem(CASINO_SETTINGS_KEY));
@@ -78,7 +78,7 @@ function casinoApplySettings() {
 }
 function casinoSettings() {
   const choices = {
-    theme: ['Browser trim', ['violet','teal','amber']],
+    pin:['Pinned readout',['contract','relic']], logSize:['Mobile log',['compact','expanded']], ambience:['Room ambience',['off','quiet','standard']], cues:['Game cues',['quiet','standard','off']], musicLevel:['Music volume',['quiet','standard','off']], theme: ['Browser trim', ['violet','teal','amber']],
     cabinet: ['Slot cabinet', ['phosphor','amber','ice']],
     cards: ['Card backs', ['lattice','circuit','chevron']],
     motion: ['Transitions', ['system','off']],
@@ -324,5 +324,5 @@ vaLedger=function(){
   const receipt=game?.querySelector('.casino-receipt');
   if(!receipt)return;
   const markup=casinoReceipt(game.dataset.room);
-  if(receipt.outerHTML!==markup)receipt.outerHTML=markup;
+  if(receipt.outerHTML!==markup){const open=receipt.querySelector('details')?.open;receipt.outerHTML=markup;if(open)game.querySelector('details.round-slip')?.setAttribute('open','');}
 };

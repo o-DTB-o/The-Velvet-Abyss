@@ -189,7 +189,9 @@ const Construct = (() => {
     const config=S.floor===6?{...math.config,scatterChance:0,overclockScatter:0}:math.config;
     const lastBoard=store().last?.frame;
     while(lastBoard?.tiles?.[0]?.[0]?.startsWith?.('round-'+(renderRound+1)+'-'))renderRound++;
-    const {state:result,frames}=math.createRound({profile,overclock,buy,config,record:true,tilePrefix:'round-'+(++renderRound)});
+    const seed=streamSeed("construct");
+    const {state:result,frames}=math.createRound({rng:replayRandom(seed),profile,overclock,buy,config,record:true,tilePrefix:'round-'+(++renderRound)});
+    if(VA_current)VA_current.replay={version:1,seed,profile,buy,overclock,echo:S.floor===6,wager,cascades:result.cascades};
     busy=true;
     playback={result,frames,index:-1,frame:store().last?.frame||{grid:initial,ways:4096,paid:0},wager,cost};
     render(true);

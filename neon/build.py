@@ -24,6 +24,9 @@ css += '\n' + (construct / 'table.css').read_text() + '\n' + (here / 'motion.css
 css += '\n:root{--construct-bunker:url(' + image_url(construct / 'bunker.webp') + ')}'
 for portrait in range(6):
     css += f'\n.construct-symbol.symbol-{portrait}' + '{--portrait:url(' + image_url(construct / f'portrait-{portrait}.webp') + ')}'
+for room in sorted((here/'rooms').glob('*.webp')):
+    css += f'\n.va-{room.stem},.va-stage[data-g="{room.stem}"]' + '{--room-art:url('+image_url(room)+')}'
+css += (here/'rooms.css').read_text()
 art = here / 'arcade.webp'
 if art.exists():
     css += "\n:root{--neon-hero:url('data:image/webp;base64," + base64.b64encode(art.read_bytes()).decode() + "')}"
@@ -75,6 +78,24 @@ source = source[:burst_start] + burst + source[burst_end:]
 
 
 
+source = replace_once('rnd = n => Math.floor(Math.random() * n)', 'rnd = n => Math.floor(tableRandom() * n)')
+source = source.replace('80 + rnd(200)', '80 + Math.floor(Math.random()*200)').replace('100 + rnd(120)', '100 + Math.floor(Math.random()*120)')
+source = replace_once('VA_last=q;VA_history.unshift(q);','VA_last=q;VA_history.unshift(q);contractSettlement(q);')
+source = replace_once('const m = mMult(); MN.over = true;', 'const m = mMult(); markCash(m); MN.over = true;')
+source = replace_once("h.over = 1; h.ts = performance.now(); h.msg = 'CASHED OUT", "markCash(m); h.over = 1; h.ts = performance.now(); h.msg = 'CASHED OUT")
+source = replace_once('const m = c.m; crashEnd(c, true);','const m = c.m; if(!automatic)markCash(m); crashEnd(c, true);')
+source = replace_once('function crashCash() { const c = CR;', 'function crashCash(automatic=false) { const c = CR;')
+source = replace_once('c.m=CAC; return crashCash();','c.m=CAC; return crashCash(true);')
+source=source.replace('g.gain.value = v;', "v*=audioScale(t==='music'?casinoOptions.musicLevel:casinoOptions.cues); if(!v)return; g.gain.value = v;")
+source=source.replace("'triangle', .035", "'triangle', .035, true").replace("'square', .012); i++", "'square', .012, true); i++")
+source=source.replace('t = "square", v = .04)', 't = "square", v = .04, musicCue=false)').replace("t==='music'?casinoOptions", "musicCue?casinoOptions")
+# All remaining direct legacy draws here are game decisions except window position
+# and the simulated spectators, which have their own visual randomness.
+source = '\n'.join(line if 'w.style.left = (x ??' in line or 'const mkBots =' in line
+                   else line.replace('Math.random()', 'tableRandom()') for line in source.split('\n'))
+source=replace_once("if(c.id==='payload')done=", "if(c.id==='exit')done=q.game==='hilo'&&q.manualCash>=2;if(c.id==='payload')done=")
+source=replace_once("if(done){c.done=true;S.bank+=200;", "if(done){c.done=true;rewardJob();S.bank+=200;")
+source=source.replace('VA_current={id:++VA_round','VA_current={...roundStamp(),id:++VA_round')
 result = 'data.results[g]={...result,choice,returned};'
 assert source.count(result) == 1
 source = source.replace(result, result + '''
@@ -82,7 +103,7 @@ source = source.replace(result, result + '''
     trail[g] = [...(trail[g] || []).slice(-17), result.winner];
 ''', 1)
 
-script = '\n'.join(path.read_text() for path in (here / 'neon.js', here / 'casino.js', construct / 'engine.js', construct / 'table.js', here / 'motion.js'))
+script = '\n'.join(path.read_text() for path in (here / 'neon.js', here / 'casino.js', construct / 'engine.js', construct / 'table.js', here / 'motion.js', here / 'progression.js'))
 script = script.replace('__CONSTRUCT_BUYS__', str(not options.disable_construct_buys).lower())
 # Settle through the existing ledger, with a room-specific ceiling after relic effects.
 quote = 'const r=v11Quote(res.base,game,mk);S.bank+=r.v;'
