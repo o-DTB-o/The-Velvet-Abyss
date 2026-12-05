@@ -21,3 +21,7 @@
 @media(prefers-reduced-motion:reduce){.mf-iris{animation:none}}
 .game.mf{background:linear-gradient(90deg,#100c0c3d,#0a1314eb 30%,#0c1215f0 72%,#290f1982),url("../art/rooms/manifest.webp") left center/cover}
 .mf[data-shipment=high] .mf-grid{border-color:#c98476;box-shadow:0 0 18px #a23e4f70}
+.mf-award{position:absolute;z-index:4;inset:43% auto auto 50%;transform:translateX(-50%);white-space:nowrap;background:linear-gradient(#193f35,#071912);border:3px double #f0ce89;color:#fff3c7;padding:.35em .8em;font:bold clamp(16px,2vw,28px) Georgia;box-shadow:0 4px 20px #000c;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){.mf-award{animation:mf-stamp .18s ease-out}.mf-match{animation:mf-facet .68s ease-out}}
+@keyframes mf-stamp{from{opacity:0;transform:translate(-50%,5px) scale(.93)}}
+@keyframes mf-facet{30%{background:#b59154;box-shadow:inset 0 0 18px #fff0ad}to{background:#366e56}}

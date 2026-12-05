@@ -1,11 +1,12 @@
 const assert=require('node:assert/strict'),m=require('./engine.js');
 const cells=kinds=>kinds.map((kind,id)=>({kind,id,value:0}));
-const shared=m.groups(cells([...Array(7).fill(1),...Array(7).fill(5),13,13]));
-assert.deepEqual(shared.map(x=>x.kind),[5,1]);
-assert.equal(new Set(shared.flatMap(x=>x.cells)).size,16);
+const sample=Array(30).fill(12);
+sample.splice(0,6,13,4,4,4,0,4);
+assert.deepEqual(m.groups(cells(sample)).map(w=>[w.line,w.kind,w.cells.length,w.value]),[[0,4,4,m.rates[4]*2]]);
+sample.splice(0,6,12,1,1,1,1,1);
+assert.equal(m.groups(cells(sample)).length,0);
 assert.equal(m.groups(cells(Array(30).fill(13))).length,0);
-const noWaste=m.groups(cells([...Array(8).fill(7),13]));
-assert.equal(noWaste[0].cells.length,8);
+assert.equal(m.groups(cells(Array(30).fill(7))).length,15);
 const rng=seed=>()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/2**32);
 for(let seed=1;seed<=2000;seed++){
  const base=m.spin(rng(seed));
