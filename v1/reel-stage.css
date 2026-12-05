@@ -1,0 +1,5 @@
+.velvet-reel-anchor{position:relative}
+.velvet-reel-canvas{position:absolute;z-index:3;display:block;pointer-events:none;image-rendering:auto}
+.velvet-engine-grid>*{opacity:0}
+.construct-cap{z-index:4}
+@media(forced-colors:active){.velvet-engine-grid>*{opacity:1}.velvet-reel-canvas{visibility:hidden}}

@@ -1,0 +1,18 @@
+.velvet-card-host{position:relative;width:100%;min-width:0;isolation:isolate}
+.velvet-card-scene{position:relative;width:100%;aspect-ratio:900/480;overflow:hidden;isolation:isolate;background:#1c0e1b;border:1px solid #8a6d39;color:#f9e5b5;container-type:inline-size}
+.velvet-card-scene::before,.velvet-card-scene::after{content:"";position:absolute;pointer-events:none}
+.scene-bj{background:linear-gradient(90deg,#320e24aa,transparent 40%,#190a1a66),url('art/rooms/bj.webp') center 26%/cover no-repeat}
+.scene-bj::before{top:0;left:3%;width:66%;height:42%;background:url('art/portraits/bj.webp') center 28%/cover no-repeat;mask-image:linear-gradient(to right,transparent,#000 9%,#000 84%,transparent)}
+.scene-bj::after{z-index:0;inset:36% -10% -12%;border-radius:50% 50% 16% 16% / 16% 16% 13% 13%;border:5px ridge #b5975b;box-shadow:inset 0 0 0 7px #371c13,inset 0 0 0 9px #b4914f,0 -4px 6px #180b11;background:repeating-linear-gradient(112deg,#0f332f40 0 1px,transparent 1px 3px),radial-gradient(ellipse at 45% 25%,#235f48,#124334 45%,#082d23 80%)}
+.scene-hilo{background:linear-gradient(90deg,transparent,transparent 35%,#281423 67%),url('art/rooms/hilo.webp') left center/auto 110% no-repeat}
+.scene-hilo::before{inset:0;background:radial-gradient(ellipse at 67% 32%,#fcc5672b,transparent 65%);pointer-events:none}
+.scene-hilo::after{left:55.5%;top:6%;width:22.3%;height:88%;border:5px ridge #c59a50;box-sizing:border-box;box-shadow:0 3px 0 4px #422615,0 0 10px 3px #0009,inset 0 0 14px #000;background:radial-gradient(circle at 5px 5px,#fff4a8 0 2px,#ba8136 3px,transparent 4px) left 0 top 0 / 12px 5% repeat-y,radial-gradient(circle at 5px 5px,#fff4a8 0 2px,#ba8136 3px,transparent 4px) right 0 top 0 / 12px 5% repeat-y,linear-gradient(90deg,#382110,#6b4925 9%,#20170e 12%,#372519 87%,#805529 91%,#382110)}
+.velvet-card-canvas,.velvet-card-fallback{position:absolute;inset:0;z-index:2;width:100%!important;height:100%!important;pointer-events:none}
+.has-card-canvas .velvet-card-fallback{visibility:hidden}
+.velvet-card-label,.velvet-card-note{position:absolute;z-index:3;transform:translateX(-50%);white-space:nowrap;font:600 clamp(11px,1.65cqw,17px)/1.1 Georgia,serif;letter-spacing:.07em;text-transform:uppercase;color:#f4e1aa!important;background:#0b221df2;padding:.23em .7em;border:1px solid #a89055;box-shadow:0 2px 4px #0008}
+.scene-bj .group-0{left:54.5%;top:37%}.scene-bj .group-1{left:53%;bottom:2%}.scene-bj.split-stage .group-1{left:32.8%}.scene-bj .group-2{left:73.7%;bottom:2%}.velvet-card-label.active-hand{border-color:#c4ebb2}
+.scene-hilo .velvet-card-label{left:66.67%;font-size:clamp(10px,1.45cqw,15px)}.scene-hilo .group-0{top:9%}.scene-hilo .group-1{bottom:7%}
+.velvet-card-note{left:50%;bottom:10%;max-width:85%;white-space:normal;text-align:center}.scene-bj:has(.group-0) .velvet-card-note{left:18%;bottom:7%;max-width:31%}.scene-hilo .velvet-card-note{left:26%;bottom:8%;max-width:45%}
+.velvet-fallback-face{position:absolute;display:grid;place-items:center;border:1px solid #ae9062;border-radius:5%;background:#f8e4c5;color:#20231c;font:700 clamp(16px,3.8cqw,40px) Georgia,serif;box-shadow:0 2px 3px #0007}
+.velvet-fallback-face.red{color:#a52935}.velvet-fallback-face.back{background:repeating-linear-gradient(55deg,#1b4435 0 8px,#a58b56 9px,#1b4435 10px);color:#ffdeb0;text-shadow:0 1px 2px #000}
+.velvet-card-sr{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden;white-space:nowrap}

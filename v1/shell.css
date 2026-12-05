@@ -1,0 +1,52 @@
+/* Shared browser chrome sits outside the independently scrolling game window. */
+#app{--brass:#bda075;--cream:#f4dfaa;--casino-line:#8c7150;--casino-frame:#17231d;--casino-trim:#414039;--casino-ink:#090e0d;max-width:1700px;font-family:Georgia,serif;border:3px ridge #c9c5c4}
+#app #neon-title{background:linear-gradient(90deg,#11145b,#111e6e 70%,#09114e);font:bold clamp(13px,1.45vw,20px) Georgia,serif;min-height:27px;letter-spacing:.04em}
+#app #neon-title span{font-size:0}#app #neon-title span:after{content:'─   □';font:15px monospace;background:#ccc9cb;color:#222;padding:1px 5px}
+#app #menubar,#app #va-bookmarks,#app #hud,#app #view>.va-nav{display:none!important}
+#app #urlbar{background:linear-gradient(#eee,#bdbbc0);padding:3px;gap:4px}#app #urlbar button{background:#c8c8cb;color:#252525;border:2px outset #ececec;font:700 18px Georgia;min-width:34px;height:28px}#app #urlbar span{font:bold 16px Georgia;align-self:stretch;line-height:24px;padding-left:9px}
+#vault-books{display:flex;background:linear-gradient(#efebe4,#aaa4a2);border-block:2px ridge #dbcfc1;flex-shrink:0}
+#app #vault-books button{flex:1;display:flex;align-items:center;justify-content:center;gap:.5em;background:transparent;color:#19141a;border:0;border-right:2px groove #cec5c0;font:bold clamp(12px,1.35vw,20px) Georgia;padding:3px;min-width:0}
+#vault-books img{height:clamp(23px,3vw,38px);aspect-ratio:1;object-fit:cover}#vault-books button:disabled{opacity:.72}
+#vault-hud{display:flex;align-items:center;justify-content:space-around;gap:4px;border:2px ridge #bca07e;background:#061810;color:#a4edbd;padding:4px;font:clamp(12px,1.2vw,18px)/1.2 monospace;flex-shrink:0}#vault-hud[hidden]{display:none}#vault-hud span{white-space:nowrap}#vault-hud button{background:#ccb18b;color:#211a12;font:bold 15px Georgia;border:2px outset #d8b68b;padding:3px 12px}
+#app #screen #view .va-layout{gap:4px;padding:4px;grid-template-columns:minmax(0,1fr) minmax(210px,25%);background:#17100e}
+#app #view .va-stage,#app #view .va-wire{border:3px double #b59c76;background:#0a1512;color:#f7e9c8}
+#app #view .va-wire{padding:9px;display:flex;flex-direction:column;gap:10px}
+#app #view .va-wire h3,#app #view .vault-contract h4,.vault-directory h1,.vault-table-title{font:600 clamp(18px,2.2vw,36px) Georgia,serif;letter-spacing:.12em;text-align:center;text-transform:uppercase;color:#edd198;background:transparent;text-shadow:1px 2px #1b0e08;margin:0;padding:6px;border:0;border-bottom:1px solid #8d7657}
+#app #view #log{min-height:110px;flex:1;max-height:40vh;padding:8px;background:#03100e;border:0;color:#9cdeb5;font:14px/1.55 monospace}
+.vault-contract{border:3px double #977855;padding:10px;text-align:center;background:#071b14}.vault-contract p{font:14px/1.4 monospace;color:#b7dfbe}
+#app .vault-contract button,#app .vault-directory button,#app .entry-buttons button,#app .vault-irc button{border:2px outset #ac916b;background:linear-gradient(#1d392c,#0d1b15);color:#f2dbab;font:600 15px Georgia;cursor:pointer;padding:6px 12px}
+.vault-ledger{font:13px/1.45 monospace}.vault-ledger summary{cursor:pointer;color:#deca9d}
+.vault-directory{background:linear-gradient(90deg,#15110fdd,#170b18d9),url(art/menu.webp) center/cover;padding:clamp(8px,1.8vw,26px);min-height:100%}.vault-directory header{display:flex;align-items:center;justify-content:center;gap:10px}.vault-filters{display:flex;flex-wrap:wrap;align-items:center;gap:5px;justify-content:center;margin:12px 0}.vault-filters label{font:14px Georgia;white-space:nowrap}.vault-filters [aria-pressed=true]{background:#dfc489!important;color:#171711!important}
+.vault-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.vault-grid .vault-tile{position:relative;display:flex;align-items:stretch;flex-direction:column;padding:0!important;overflow:hidden;background:#100e0b!important;border:3px double #b89866!important}.vault-tile img{width:100%;aspect-ratio:2.15;object-fit:cover}.vault-tile strong{padding:6px 1px;text-transform:uppercase;letter-spacing:.055em}.vault-tile span{position:absolute;right:3px;top:3px;background:#12120f;color:#ffdfac;font:11px monospace;padding:2px 4px}
+.vault-entry{min-height:100%;display:grid;align-content:center;grid-template-columns:minmax(0,1.4fr) minmax(240px,.85fr);gap:clamp(14px,3vw,60px);padding:clamp(16px,4vw,64px);background:linear-gradient(0deg,#100810d9,transparent 85%),url(art/menu.webp) center/cover;color:#ead5ad}.vault-poster{align-self:center}.vault-poster>img{max-width:min(100%,580px);height:auto;display:block;margin:auto}.entry-buttons{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:12px}.entry-buttons button:first-child{background:linear-gradient(#654a26,#291c10)!important}.vault-irc{align-self:end;background:#05130ef2;border:4px ridge #a7998a;box-shadow:0 6px 22px #0009}.vault-irc header{display:flex;align-items:center;justify-content:space-between;background:#141659;color:#fff;padding:5px 8px}.vault-irc header button{font:12px monospace!important;padding:3px!important}.vault-irc #vault-chat{height:min(29vh,220px);overflow:auto;color:#b2dfc3;padding:10px;font:14px/1.55 monospace;text-align:left}.vault-irc p{margin:0 0 9px}.vault-irc b{color:#d5acdb}
+#app #view .va-stage .casino-toolbar{min-height:0;background:#0e1814;margin:0;padding:3px 8px;justify-content:flex-end}.casino-toolbar>div:first-child,.casino-toolbar .studio-host,.casino-toolbar button[onclick^="casinoTheater"]{display:none!important}
+#app #view .va-stage:not([data-g=deck]) .va-game-body{padding:0}
+#app #view .va-stage:not([data-g=deck]) .casino-game{background:linear-gradient(0deg,#08110ef2,transparent 85%),var(--plate) center/cover;padding:0 8px 8px;gap:6px}
+#app #view .casino-game .vault-table-title{width:100%;background:#10100cd9}
+#app #view .neon-gamehead,#app #view .casino-game :is(.v10-banner,.va-game-caption),#app #view .va-stage>.va-history{display:none}
+#app #view .casino-game :is(.pctl,.v10-controls,.va-data,.casino-receipt,.v10-panel,.ns-desk,.broadcast-desk){background:#0b1c15ed;color:#ebdcbc;border-color:#a28864}
+#app #view .casino-game :is(.pctl,.v10-controls,.broadcast-desk,.ns-desk) button,#app .va-wire-actions button{color:#f7e8c9;border:2px outset #a68a67;background:linear-gradient(#274536,#10251a);font:bold 14px Georgia;min-height:34px}#app button:disabled{filter:grayscale(.9);cursor:default}#app button:focus-visible{outline:3px solid #e6be71;outline-offset:-3px}
+#app #view .casino-game .v10-playfield{background:#091a14bc;border-color:#a78e69}#app #view .v10-side{background:#07120fe6}
+#app #view .va-stage[data-g=mines] .va-mines-main{min-height:clamp(260px,47vh,540px);align-items:center;justify-content:center;background:var(--plate) center/cover}#app #view .va-mines-grid{padding:8px;background:#201910;border:4px ridge #ab8954;border-radius:4px}
+#app #view .va-mines-grid .va-ice{border:1px solid #ab9373;background:#6b5030 url(art/mines/closed.webp) center/cover;color:transparent;box-shadow:none;opacity:1}#app #view .va-mines-grid .va-ice.gem{background-image:url(art/mines/safe.webp)}#app #view .va-mines-grid .va-ice.bad{background:#881d31;color:white}
+#app[data-route=menu] #view{padding:0;display:block}
+@media(max-width:760px){#app #screen #view .va-layout{display:flex;flex-direction:column;overflow:visible}#app #view .va-wire{min-height:0;max-height:none}#app #view #log{min-height:50px;max-height:100px}#vault-books button{flex-direction:column;gap:1px!important;font-size:11px!important}#vault-books img{height:20px}#vault-hud{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-size:12px}#vault-hud button{font-size:12px;padding:1px}.vault-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.vault-entry{grid-template-columns:1fr;align-content:start}.vault-directory header{flex-wrap:wrap}.vault-irc #vault-chat{height:140px}.vault-directory header button,.vault-filters button{font-size:13px!important}.vault-tile strong{font-size:14px}.vault-table-title{font-size:23px}#app #view .va-stage .casino-game{min-width:0}}
+#app #view .casino-game:has(.velvet-card-scene) .va-felt,#app #view .casino-game:has(.velvet-card-scene) .v10-cardstage,#app #view .casino-game:has(.velvet-card-scene) .v10-playgrid{display:none!important}
+#app #view .casino-game .va-bet button[onclick^=vaPreset]{display:none}
+#app #view .vault-card-scene .scene-bj{background: url('art/rooms/bj.webp') center/100% 100%}
+#app #view .vault-card-scene .scene-bj:before,#app #view .vault-card-scene .scene-bj:after{display:none}
+#app #view .va-stage:not([data-g=deck]) .casino-game{min-height:clamp(350px,65vh,720px)}
+#app #view :is(.v10-playgrid,.casino-roulette,.satin-table .satin-stage,.broadcast-scene,.ns-scene,.construct-table){border-color:#a58a60}
+#app #view :is(.ns-scene,.broadcast-scene,.construct-table){background-image:linear-gradient(90deg,#080e0c18,#090e0b75),var(--plate);background-size:cover}
+#app #view .vault-card-scene{width:100%}.vault-directory button:hover,.entry-buttons button:hover{filter:brightness(1.18)}
+/* Reserve cabinet space explicitly so UI scaling never letterboxes a reel. */
+#app #view .construct-reels{width:100%;height:clamp(230px,35vh,420px);max-height:none;aspect-ratio:auto}
+#app #view .ns-grid{width:100%;height:clamp(185px,29vh,310px);box-sizing:border-box}
+#app #view .ns-reel{grid-template-rows:repeat(3,minmax(0,1fr))}
+#app #view canvas.velvet-reel-canvas{object-fit:fill!important;max-width:none!important;max-height:none!important;border:0;background:transparent;box-shadow:none;padding:0;margin:0}
+#app #view .vault-card-scene .velvet-card-scene{width:min(100%,calc(78vh * 1.68 - 220px));margin:0 auto}
+#app #view .vault-directory h1{font-size:clamp(24px,2.8vw,43px)}
+#app #view .va-stage[data-g=deck]>h3,#app #view .studio-host,#app #view .casino-toolbar>div:first-child{display:none!important}
+#app #view .va-stage[data-g=slots] .vault-table-title,#app #view .va-stage[data-g=sicbo] .vault-table-title,#app #view .va-stage[data-g=baccarat] .vault-table-title,#app #view .va-stage[data-g=wheel] .vault-table-title,#app #view .va-stage[data-g=keno] .vault-table-title{display:none}
+#app #view .va-stage[data-g=mines] .va-ice:disabled{filter:none}
+@media(max-width:760px){#app #view .vault-card-scene .velvet-card-scene{width:100%}#app #view .construct-reels{height:clamp(180px,54vw,330px)}}
