@@ -1,17 +1,17 @@
 // The shell presents the run. Only the existing table engines debit or settle wagers.
-const velvetRooms = ['bj','hilo','baccarat','roul','slots','construct','crash','plinko','mines','wheel','sicbo','keno'];
-const velvetGroups = {Cards:['bj','hilo','baccarat'],Slots:['slots','construct'],Tables:['roul','sicbo','wheel'],Arcade:['crash','plinko','mines','keno']};
+const velvetRooms = ['bj','hilo','baccarat','roul','slots','construct','manifest','crash','plinko','mines','wheel','sicbo','keno'];
+const velvetGroups = {Cards:['bj','hilo','baccarat'],Slots:['slots','construct','manifest'],Tables:['roul','sicbo','wheel'],Arcade:['crash','plinko','mines','keno']};
 let velvetFilter='All games',velvetOpenOnly=false,velvetLastTable='',velvetTimer;
 NEON_TITLES.mines='Cashier Tap';
 VA_GAMES.find(entry=>entry[0]==='mines')[1]='Cashier Tap';
 CASINO_ROOMS.mines[1]='Open clean tills to raise your cash-out offer. A silent alarm forfeits your wager and applies the displayed security fine.';
 const tapPanel=NEW.mines;
 NEW.mines=()=>tapPanel().replaceAll('ICE MINES // FROZEN DATA VAULT','CASHIER TAP').replaceAll('SECURITY SCAN','CASHIER CAGE').replaceAll('ICE TRAPS','SILENT ALARMS').replaceAll('DECRYPTED','TILLS OPEN').replaceAll('START SCAN','TAP THE CAGE').replaceAll('Hit ICE','Trip an alarm').replaceAll('Crystal','Clean till').replaceAll('Hidden tile','Sealed till').replaceAll('Mine','Alarm').replaceAll('◆','✓');
-function velvetLocked(id){return id==='roul'?!S.vip:['wheel','keno'].includes(id)?!Broadcast.unlocked(id):false;}
+function velvetLocked(id){return id==='manifest'?S.floor<2:id==='roul'?!S.vip:['wheel','keno'].includes(id)?!Broadcast.unlocked(id):false;}
 function velvetFilters(f,open){velvetFilter=f;velvetOpenOnly=open;render(true);}
 vaLobby=function(){
  const buttons=['All games',...Object.keys(velvetGroups)].map(f=>`<button aria-pressed="${f===velvetFilter}" onclick="velvetFilters('${f}',velvetOpenOnly)">${f}</button>`).join('');
- const cards=velvetRooms.filter(id=>(velvetFilter==='All games'||velvetGroups[velvetFilter].includes(id))&&(!velvetOpenOnly||!velvetLocked(id))).map(id=>`<button class="vault-tile" onclick="vaNavigate('${id}')"><img src="art/thumbs/${id}.webp" alt=""><strong>${NEON_TITLES[id]}</strong>${velvetLocked(id)?'<span aria-label="Locked">⚿ Locked</span>':''}</button>`).join('');
+ const cards=velvetRooms.filter(id=>(velvetFilter==='All games'||velvetGroups[velvetFilter].includes(id))&&(!velvetOpenOnly||!velvetLocked(id))).map(id=>`<button class="vault-tile" onclick="vaNavigate('${id}')"><img src="art/thumbs/${id}.webp" alt=""><strong>${NEON_TITLES[id]}</strong>${velvetLocked(id)?'<span aria-label="Locked">⚿ Locked '+(id==='manifest'?'· Floor 3':'')+'</span>':''}</button>`).join('');
  return `<section class="vault-directory"><header><h1>Casino Home</h1>${velvetLastTable?`<button onclick="vaNavigate('${velvetLastTable}')">Return to ${NEON_TITLES[velvetLastTable]}</button>`:''}</header><div class="vault-filters">${buttons}<label><input type="checkbox" ${velvetOpenOnly?'checked':''} onchange="velvetFilters(velvetFilter,this.checked)"> Unlocked only</label></div><p class="vault-route-progress">Route diversity · ${Math.min(S.v11Games?.length||0,3)}/3 tables · ${S.v11Variety?'Reward claimed':'+$500 and 1 turn'}</p>${NightShift.hasLead()?'<p class="vault-route-progress">Switchboard lead ready · reveal an alternate Night Shift bonus.</p>':''}<div class="vault-grid">${cards||'<p>No unlocked games in this category.</p>'}</div></section>`;
 };
 const velvetChat=[
@@ -62,7 +62,7 @@ render=function(...args){
  if(!$('#vault-full'))$('#urlbar').insertAdjacentHTML('beforeend','<button id="vault-full" title="Fullscreen" aria-label="Fullscreen" onclick="velvetFullscreen()">⛶</button>');
  $('#url').textContent='velvet.abyss/'+(route==='deck'?'home':route==='mines'?'cashier-tap':route);
  $('#neon-title strong').textContent='THE VELVET ABYSS — Online Casino (Hacked Feed) — '+(NEON_TITLES[route]||({menu:'Welcome',shop:'Black Market',bonus:'Glitch Circuit',over:'Run Report'})[route]||route);
- if(game&&S&&(S.v11CallPending||V11_callOpen)){
+ if(game&&S&&!(tab==='manifest'&&S.manifest?.pending)&&(S.v11CallPending||V11_callOpen)){
   const callNotice=document.createElement('p');
   callNotice.className='vault-call-notice';callNotice.setAttribute('role','status');
   callNotice.textContent='Answer the Syndicate call to continue.';

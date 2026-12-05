@@ -4,7 +4,7 @@ function runSystems(){
 }
 function streamSeed(channel){
   const state=runSystems();
-  let value=state.streams[channel] ?? (state.seed ^ (channel==='shop'?0x7a9516:channel==='construct'?0x32cc490:channel==='nightshift'?0x1b02ad:channel==='wheel'?0x57af10:channel==='keno'?0x48db71:0x91ae34));
+  let value=state.streams[channel] ?? (state.seed ^ (channel==='shop'?0x7a9516:channel==='construct'?0x32cc490:channel==='manifest'?0x74b011:channel==='nightshift'?0x1b02ad:channel==='wheel'?0x57af10:channel==='keno'?0x48db71:0x91ae34));
   value=(value+0x6d2b79f5)>>>0;
   state.streams[channel]=value;
   return value;

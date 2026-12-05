@@ -22,9 +22,16 @@ swap('newRun(); S = null; render();\n</script>',"""</script>
 <script src="card-stage.js"></script>
 <script src="reel-stage.js"></script>
 <script src="shell.js"></script>
+<script src="manifest/engine.js"></script>
+<script src="manifest/stage.js"></script>
+<script src="manifest/table.js"></script>
 <script>newRun(); S=null; render();</script>""")
-swap('</head>','<link rel="stylesheet" href="card-stage.css"><link rel="stylesheet" href="reel-stage.css"><link rel="stylesheet" href="shell.css"></head>')
+swap('</head>','<link rel="stylesheet" href="card-stage.css"><link rel="stylesheet" href="reel-stage.css"><link rel="stylesheet" href="shell.css"><link rel="stylesheet" href="manifest/table.css"></head>')
 page=page.replace('<title>The Velvet Abyss · Neon Edition</title>','<title>The Velvet Abyss · Hacked Feed</title>')
 (target/'index.html').write_text(page)
 for name in ['shell.js','shell.css','card-stage.js','card-stage.css','reel-stage.js','reel-stage.css']:shutil.copy2(here/name,target/name)
 for folder in ['art','vendor']:shutil.copytree(here/folder,target/folder,dirs_exist_ok=True)
+
+(target/'manifest').mkdir(exist_ok=True)
+for name in ['engine.js','stage.js','table.js','table.css']:
+ shutil.copy2(here/'manifest'/name,target/'manifest'/name)

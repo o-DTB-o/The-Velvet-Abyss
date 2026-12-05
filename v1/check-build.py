@@ -7,8 +7,8 @@ with sync_playwright() as p:
  for width in [1366,390]:
   pg=b.new_page(viewport={'width':width,'height':850});errors=[];pg.on('pageerror',lambda e: errors.append(str(e)))
   pg.goto(Path(sys.argv[1]).resolve().as_uri());pg.get_by_role('button',name='Enter Casino').click(timeout=4000)
-  assert pg.locator('.vault-tile').count()==12,errors
-  for room in ['bj','hilo','baccarat','roul','slots','construct','crash','plinko','mines','wheel','sicbo','keno']:
+  assert pg.locator('.vault-tile').count()==13,errors
+  for room in ['bj','hilo','baccarat','roul','slots','construct','manifest','crash','plinko','mines','wheel','sicbo','keno']:
    pg.evaluate('(r)=>vaNavigate(r)',room);assert pg.locator('.casino-game').count()==1,(room,errors)
    assert pg.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),room
   pg.evaluate("vaNavigate('deck');velvetFilters('Slots',true)"); assert pg.locator('.vault-tile').count()==2
@@ -24,4 +24,4 @@ with sync_playwright() as p:
   pg.evaluate("S.bank=100000;advance()");pg.get_by_text('The Back Room',exact=True).click()
   assert pg.evaluate("view==='shop' && S.turns===11");pg.evaluate("v10Continue();vaNavigate('deck')")
   assert not errors,errors
-  print(width,'12 rooms, filters, cashouts, save/load, floor contract, ransom and shop passed',flush=True);pg.close()
+  print(width,'13 rooms, filters, cashouts, save/load, floor contract, ransom and shop passed',flush=True);pg.close()

@@ -1,0 +1,23 @@
+.mf{--brass:#be9661;--lamp:#95e3c0;color:#eaddc4;background:radial-gradient(ellipse at top,#294039,#101c1c 55%,#140f17);padding:clamp(6px,1.5vw,18px);text-align:center}
+.mf[data-shipment=high]{--lamp:#ff9b98;background:radial-gradient(ellipse at top,#53262c,#191619 70%)}
+.mf-head{max-width:620px;margin:auto;border-block:3px double var(--brass);padding:5px;color:var(--brass);text-transform:uppercase;font:11px monospace;letter-spacing:.16em}
+.mf-head b{display:block;font:small-caps bold clamp(17px,2.4vw,29px) Georgia;color:var(--lamp);letter-spacing:.045em}
+.mf-viewport{position:relative;width:min(100%,530px);margin:8px auto}
+.mf-grid{box-sizing:content-box;display:grid;position:relative;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr));aspect-ratio:6/5;overflow:hidden;background:#081414;border:3px double var(--brass);box-shadow:0 0 0 2px #292321,0 10px 22px #0009}
+.mf-cell{min-width:0;min-height:0;position:relative;border:1px solid #a17e493d;background:linear-gradient(145deg,#21403b75,#060b10);display:grid;place-items:center}
+.mf-cell img{width:92%;height:92%;object-fit:contain}
+.mf-grid canvas{position:absolute;inset:0;height:100%!important;width:100%!important;z-index:1;pointer-events:none}
+.mf-pixi .mf-cell img{visibility:hidden}
+.mf-cell b{position:absolute;z-index:2;bottom:1%;background:#13100bef;border:1px solid #b39456;border-radius:4px;color:#fff0ac;padding:0 .3em;font: bold clamp(10px,1.2vw,16px) monospace}
+.mf-match{box-shadow:inset 0 0 18px #91ffd9;background:#366e56}
+.mf-iris{position:absolute;inset:0;z-index:3;display:grid;place-items:center;background:radial-gradient(circle,#143026eb,#030906e8);animation:mf-open .35s ease-out}
+.mf-iris img{width:53%;filter:drop-shadow(0 5px 13px #000)}
+@keyframes mf-open{from{clip-path:circle(0%)}to{clip-path:circle(85%)}}
+.mf-tray{display:block;margin:8px auto;color:var(--lamp);font: bold clamp(12px,1.3vw,16px) monospace}
+.mf-controls,.mf-routes{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.mf-controls button,.mf-controls select{min-height:42px;border:2px outset var(--brass);background:#183a2e;color:#fff0cd;padding:5px 12px;font-weight:bold}
+.mf-routes strong{width:100%}.mf-routes button:last-child{background:#54212a}.mf-routes small{display:block;font-weight:normal}
+.mf-controls :focus-visible{outline:3px solid white;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.mf-iris{animation:none}}
+.game.mf{background:linear-gradient(90deg,#100c0c3d,#0a1314eb 30%,#0c1215f0 72%,#290f1982),url("../art/rooms/manifest.webp") left center/cover}
+.mf[data-shipment=high] .mf-grid{border-color:#c98476;box-shadow:0 0 18px #a23e4f70}
