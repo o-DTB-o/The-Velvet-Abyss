@@ -72,7 +72,45 @@ const NightMath = (() => {
     });
   }
 
-  function shift(rng, stake, progress, volume, echo) {
+  const featureNames = {overload:'Overload',collection:'Collection Run',blackout:'Blackout Board'};
+
+  function feature(rng, pool = ['overload','collection','blackout']) {
+    const weights = {overload:62,collection:28,blackout:10};
+    let threshold = rng() * pool.reduce((sum, id) => sum + weights[id], 0);
+    return pool.find(id => (threshold -= weights[id]) < 0) ?? pool.at(-1);
+  }
+
+  function collection(rng, volume) {
+    const values = [.03,.05,.10,.18];
+    return Array.from({length:FREE_SPINS}, () => {
+      const coins = Array.from({length:5}, () => rng() < .28
+        ? Math.round(volume * values[Math.floor(rng() * values.length)]) : 0);
+      const collector = rng() < .67;
+      return {coins, collector, value:collector ? coins.reduce((sum, coin) => sum+coin, 0) : 0};
+    });
+  }
+
+  // All switches are assigned before the player chooses. The booster doubles
+  // subsequent cash picks, so the order of a player's reveals matters.
+  function blackout(rng, volume) {
+    const sockets = [.04,.07,.11,.15,.20,'boost'];
+    for (let i=sockets.length-1;i>0;i--) {
+      const j=Math.floor(rng()*(i+1));
+      [sockets[i],sockets[j]]=[sockets[j],sockets[i]];
+    }
+    return sockets.map(socket => socket==='boost' ? socket : Math.round(volume*socket));
+  }
+
+  function blackoutAward(sockets, picks) {
+    let multiplier=1,value=0;
+    for (const index of picks) {
+      if (sockets[index]==='boost') multiplier=2;
+      else value+=sockets[index]*multiplier;
+    }
+    return {value,multiplier};
+  }
+
+  function shift(rng, stake, progress, volume, echo, hasLead=false) {
     const frames = [];
     const unit = stake / 3;
     let paged = false;
@@ -83,16 +121,21 @@ const NightMath = (() => {
       progress++;
       volume += unit;
     }
-    // Resolve calls after the third dispatch; a scatter and a full meter share one award.
-    // Both quotes use the accumulated stake. A last-minute stake change cannot boost the cycle.
     const complete = progress >= 12;
     const triggered = !echo && (paged || complete);
     const trigger = triggered ? (paged ? 'pager' : 'meter') : null;
     const safe = triggered ? Math.round(volume / 4) : 0;
-    if (triggered) frames.push(...overload(rng, volume));
+    const offers = [];
+    const payload = {};
+    if (triggered) {
+      offers.push(feature(rng));
+      if (hasLead) offers.push(feature(rng,Object.keys(featureNames).filter(id=>id!==offers[0])));
+      for(const id of offers) payload[id] = id==='overload' ? overload(rng,volume)
+        : id==='collection' ? collection(rng,volume) : blackout(rng,volume);
+    }
     if (triggered || complete) { progress = 0; volume = 0; }
-    const base = Math.round(frames.reduce((sum, frame) => sum + frame.value, 0));
-    return {frames, progress, volume, trigger, safe, base};
+    const base = frames.reduce((sum, frame) => sum + frame.value, 0);
+    return {frames, progress, volume, trigger, safe, base, offers, payload};
   }
-  return {WILD, SCATTER, FREE_SPINS, lines, rates, evaluate, shift, board};
+  return {WILD, SCATTER, FREE_SPINS, lines, rates, evaluate, shift, board, featureNames, blackoutAward};
 })();

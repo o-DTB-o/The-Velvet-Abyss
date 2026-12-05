@@ -54,3 +54,67 @@
 .vault-call-notice{width:100%;margin:0;padding:8px 12px;background:#402329;color:#ffe1aa;border:1px solid #ba9062;font:600 15px/1.4 monospace}
 #view .ns-ringing .ns-cabinet{outline:2px solid #f5c974;box-shadow:0 0 22px #e3a53660}
 #view .ns-ringing [data-ns-stage]{color:#ffd980}
+
+/* Night Shift's copper cabinet and its two alternate feature rooms. */
+#app #view .ns-scene {
+ position:relative;overflow:hidden;isolation:isolate;min-height:clamp(370px,47vh,590px);
+ border:3px double #b2824c;padding:10px 4% 20px;
+ background-image:linear-gradient(#170b0850,#080d0820),var(--plate);background-position:center;
+}
+#app #view .ns-scene:has(.ns-feature-blackout) {background-image:url('art/nightshift/blackout.webp')}
+#app #view .ns-scene header{margin:0 auto 10px;max-width:32rem;background:linear-gradient(90deg,transparent,#1b140fe8,transparent)}
+#app #view .ns-scene h2{color:#fbd282;text-shadow:0 2px #3b1a0f,0 0 17px #b66039aa}
+#app #view .ns-cabinet{
+ width:min(100%,660px);padding:8px;border:7px ridge #a37a46;border-radius:9px;
+ background:repeating-linear-gradient(110deg,#26160e 0 4px,#342419 5px 7px);
+ box-shadow:0 10px 24px #000a,inset 0 0 0 1px #edbe729d;
+}
+#app #view .ns-cabinet[hidden]{display:none}
+#app #view .ns-label,#app #view .ns-readout{font-size:clamp(10px,1.06vw,14px);background:#0c1913;color:#f0d5a1}
+#app #view .ns-grid{background:#0e1c16;outline:1px solid #b89257}
+#app #view .ns-scene.ns-ringing .ns-cabinet{animation:ns-ring .78s ease-in-out 2}
+.ns-call-title{display:flex;align-items:center;gap:8px;color:#ffd780;font:600 16px Georgia;padding:5px 7px}
+.ns-call-title span{font-size:22px;color:#ffc469}
+.ns-offer small{display:block;font:11px/1.25 monospace;color:#dfceaa;padding-top:3px}
+#app #view .ns-feature{
+ display:grid;justify-items:center;gap:8px;width:min(88%,680px);margin:auto;padding:16px clamp(8px,2vw,24px);
+ background:radial-gradient(ellipse at top,#153021f0,#07150eea 75%);
+ border:4px double #b99559;border-radius:8px;box-shadow:0 9px 30px #0009;color:#f6dd9b;
+ animation:ns-room-in .35s ease-out both;
+}
+.ns-feature h3{margin:0;font:700 clamp(21px,3.5vw,38px)/1.1 Georgia;text-shadow:0 2px #000}
+.ns-feature p{margin:0;color:#d3c29d;font:600 13px monospace}
+.ns-feature output{border:1px solid #b99455;padding:6px 14px;color:#c7ffc8;background:#0a160e;font:bold 16px monospace}
+.ns-coin-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(4px,1vw,12px);width:100%;padding:12px 0}
+.ns-coin{
+ aspect-ratio:1;display:grid;place-items:center;min-width:0;border-radius:50%;
+ background:#0d1915;border:3px ridge #526055;color:#9b9d83;font:bold clamp(10px,1.7vw,20px) monospace;
+}
+.ns-coin.has-coin{
+ color:#35210d;background:radial-gradient(circle at 28% 22%,#faffd1,#e8b44e 55%,#865019 81%);
+ border-color:#ecc479;box-shadow:0 0 12px #ffc96a55,inset 0 0 0 4px #4a260c54;
+ animation:ns-coin-drop .42s cubic-bezier(.2,.8,.4,1.28) both;animation-delay:calc(35ms * var(--slot));
+}
+.ns-feature:has(.is-online) .has-coin{animation-name:ns-coin-collect;animation-duration:.69s}
+.ns-collector{color:#e5c9ad;font:bold 14px monospace}.ns-collector.is-online{color:#a8ffc4;text-shadow:0 0 12px #47f89f}
+.ns-breakers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;width:100%}
+#app #view .ns-breaker{
+ display:grid;justify-items:center;align-content:center;gap:4px;min-height:74px;
+ border:2px outset #a4865a;background:linear-gradient(#463020,#201610);color:#f7db9f;
+ font:600 13px/1.2 Georgia;touch-action:manipulation;
+}
+#app #view .ns-breaker:disabled{filter:none;opacity:.76}
+#app #view .ns-breaker:has(strong){opacity:1;background:linear-gradient(#304639,#152820)}
+.ns-lever{display:block;width:7px;height:20px;border-radius:5px;background:linear-gradient(90deg,#7b471c,#edae59,#683910);transform:rotate(-25deg);box-shadow:2px 2px 3px #000}
+.ns-breaker:has(strong) .ns-lever{transform:rotate(25deg);box-shadow:0 0 8px #ffc46a}
+#app #view .ns-feature button[onclick="NightShift.finish()"]{padding:9px 14px;background:#1b4e34;color:white;border:2px outset #b49b61}
+.ns-desk:empty{display:none}
+@keyframes ns-room-in{from{opacity:.4;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes ns-ring{50%{box-shadow:0 0 24px #ffc069ad}}
+@keyframes ns-coin-drop{0%{opacity:0;transform:translateY(-18px) rotateY(78deg)}100%{opacity:1;transform:translateY(0) rotateY(0)}}
+@keyframes ns-coin-collect{0%{opacity:0;transform:translateY(-18px) rotateY(78deg)}45%,82%{opacity:1;transform:translateY(0) rotateY(0)}100%{opacity:.62;transform:translateY(8px) scale(.86)}}
+@media(max-width:760px){#app #view .ns-scene{padding-inline:5px;min-height:0}#app #view .ns-feature{width:100%}#app #view .ns-cabinet{padding:4px}.ns-call-title{flex-basis:100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){#app #view :is(.ns-cabinet,.ns-feature,.ns-coin){animation:none!important}}
+#app[data-motion=off] #view :is(.ns-cabinet,.ns-feature,.ns-coin){animation:none!important}
+#app #view .ns-feature h3{background:transparent;border:0;padding:0;color:#ffdd96}
+.ns-dispatch-win{color:#adffd0;white-space:nowrap}

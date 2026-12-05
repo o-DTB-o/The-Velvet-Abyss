@@ -173,7 +173,7 @@
         old.sprite.y=old.y+1+HEIGHT*(1-Math.pow(1-p,3));
       }
       for(const cell of this.cells.values()){
-        const {sprite,w,h,x,y,from,reel,row,marked}=cell;
+        const {sprite,w,h,x,y,from,reel,marked,id}=cell;
         const delay=ns&&d.stage==='Dispatch'?reel*.08:d.stage==='Spin'?reel*.025:0;
         const stop=ns&&d.stage==='Dispatch'?.68+reel*.08:1;
         const p=Math.min(1,Math.max(0,(t-delay)/(stop-delay)));
@@ -183,6 +183,10 @@
           // A second strip fills the opening above the moving register.
           const top=sprite.y+HEIGHT;
           if(top<HEIGHT){fx.beginFill(0xd29c57,.22).drawRect(x+4,top+2,w-8,3).endFill();}
+        }
+        if(ns&&d.stage==='Dispatch'&&p>.87&&id===8){
+          const intensity=p===1?.72:Math.max(0,1-Math.abs(p-.95)*20);
+          fx.lineStyle(3,0xffa837,intensity).drawRect(x+4,y+4,w-8,h-8).lineStyle(0);
         }
         if(marked){
           const purge=d.stage==='Code Purge';
@@ -201,6 +205,12 @@
         const width=WIDTH/d.grid.length,x=d.expandedReel*width;
         fx.beginFill(0xffdd83,(1-t)*.36).drawRect(x,0,width,HEIGHT).endFill();
         fx.lineStyle(5,0xffdd83,1-t).drawRect(x+3,3,width-6,HEIGHT-6).lineStyle(0);
+        const sweep=HEIGHT*t;
+        fx.beginFill(0xffe8af,(1-t)*.8).drawRect(x+4,sweep,width-8,4).endFill();
+        for(let i=0;i<8;i++){
+          const px=x+width*(.12+((i*17)%67)/100);
+          fx.beginFill(0xffc772,(1-t)*.9).drawRect(px,sweep-30-i*5,3,3+i%4).endFill();
+        }
       }
       if(ns&&d.points?.length && t>.8){
         fx.lineStyle(3,0xffd17e,Math.min(1,(t-.8)*5));

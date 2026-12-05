@@ -4,7 +4,7 @@ const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const el = {
   querySelector(){return el;}, querySelectorAll(){return [];}, closest(){return el;},
-  classList:{toggle(){},add(){},remove(){}}
+  append(){},classList:{toggle(){},add(){},remove(){}}
 };
 const s = {
   S:{floor:0,turns:12,bank:5000}, VA_current:null,VA_round:0,trace:[],
@@ -13,13 +13,14 @@ const s = {
   vaActive(){return !!s.VA_current;},streamSeed(){return 99;},replayRandom(){return s.rng;},
   pay(n){if(s.S.bank<n||!s.S.turns)return false;s.VA_current={stake:n};s.S.turns--;s.S.bank-=n;return true;},
   award({base}){s.S.bank+=base;return base;},vaSettle(){s.trace.push(s.VA_current);s.VA_current=null;},
-  document:{querySelector(){return el;}},casinoOptions:{speed:'quick'},neonMotionReduced(){return true;},
+  contractSettlement(){},
+  document:{querySelector(){return el;},createElement(){return {};}},casinoOptions:{speed:'quick'},neonMotionReduced(){return true;},
   performance:{now(){return 0;}},setTimeout(){return 0;},clearTimeout(){}
 };
 vm.createContext(s);
 for(const file of ['engine.js','table.js'])vm.runInContext(fs.readFileSync(__dirname+'/'+file,'utf8'),s);
 const table=vm.runInContext('NightShift',s);
-for(let i=0;i<4;i++){table.play();table.finish();table.route(false);table.finish();}
+for(let i=0;i<4;i++){table.play();table.finish();table.route('cash');table.finish();}
 assert.equal(s.trace.length,4);
 assert.equal(s.S.turns,8);
 assert.equal(s.S.nightShift.progress,0);
@@ -29,7 +30,7 @@ assert.equal(s.trace[3].shift.trigger,'meter');
 assert.equal(s.trace[3].shift.boards.length,3);
 assert.equal(s.trace[3].shift.service,300);
 s.rng=()=>.02;
-table.play();table.finish();table.route(true);table.finish();table.finish();
+table.play();table.finish();table.route('overload');table.finish();table.finish();
 assert.equal(s.trace.length,5);
 assert.equal(s.trace.at(-1).shift.route,'overload');
 assert.equal(s.trace.at(-1).shift.trigger,'pager');
