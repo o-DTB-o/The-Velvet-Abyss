@@ -6,7 +6,7 @@ NEON_TITLES.mines='Cashier Tap';
 VA_GAMES.find(entry=>entry[0]==='mines')[1]='Cashier Tap';
 CASINO_ROOMS.mines[1]='Open clean tills to raise your cash-out offer. A silent alarm forfeits your wager and applies the displayed security fine.';
 const tapPanel=NEW.mines;
-NEW.mines=()=>tapPanel().replaceAll('ICE MINES // FROZEN DATA VAULT','CASHIER TAP').replaceAll('SECURITY SCAN','CASHIER CAGE').replaceAll('ICE TRAPS','SILENT ALARMS').replaceAll('DECRYPTED','TILLS OPEN').replaceAll('START SCAN','TAP THE CAGE').replaceAll('Hit ICE','Trip an alarm').replaceAll('Crystal','Clean till').replaceAll('Hidden tile','Sealed till').replaceAll('Mine','Alarm').replaceAll('◆','✓');
+NEW.mines=()=>tapPanel().replaceAll('ICE MINES // FROZEN DATA VAULT','CASHIER TAP').replaceAll('SECURITY SCAN','CASHIER CAGE').replaceAll('ICE TRAPS','SILENT ALARMS').replaceAll('DECRYPTED','TILLS OPEN').replaceAll('START SCAN','TAP THE CAGE').replaceAll('Hit ICE','Trip an alarm').replaceAll('Crystal','Clean till').replaceAll('Hidden tile','Sealed till').replaceAll('aria-label="Mine"','aria-label="Alarm"').replaceAll('◆','✓');
 function velvetLocked(id){return id==='manifest'?S.floor<2:id==='roul'?!S.vip:['wheel','keno'].includes(id)?!Broadcast.unlocked(id):false;}
 function velvetFilters(f,open){velvetFilter=f;velvetOpenOnly=open;render(true);}
 vaLobby=function(){
