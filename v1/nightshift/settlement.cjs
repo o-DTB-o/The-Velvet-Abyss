@@ -4,7 +4,7 @@ const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const el = {
   querySelector(){return el;}, querySelectorAll(){return [];}, closest(){return el;},
-  classList:{toggle(){},add(){}}
+  classList:{toggle(){},add(){},remove(){}}
 };
 const s = {
   S:{floor:0,turns:12,bank:5000}, VA_current:null,VA_round:0,trace:[],
@@ -14,7 +14,7 @@ const s = {
   pay(n){if(s.S.bank<n||!s.S.turns)return false;s.VA_current={stake:n};s.S.turns--;s.S.bank-=n;return true;},
   award({base}){s.S.bank+=base;return base;},vaSettle(){s.trace.push(s.VA_current);s.VA_current=null;},
   document:{querySelector(){return el;}},casinoOptions:{speed:'quick'},neonMotionReduced(){return true;},
-  setTimeout(){return 0;},clearTimeout(){}
+  performance:{now(){return 0;}},setTimeout(){return 0;},clearTimeout(){}
 };
 vm.createContext(s);
 for(const file of ['engine.js','table.js'])vm.runInContext(fs.readFileSync(__dirname+'/'+file,'utf8'),s);
@@ -31,8 +31,9 @@ assert.equal(s.trace[3].shift.service,300);
 s.rng=()=>.02;
 table.play();table.finish();table.route(true);table.finish();table.finish();
 assert.equal(s.trace.length,5);
-assert.equal(s.trace.at(-1).shift.route,'board');
+assert.equal(s.trace.at(-1).shift.route,'overload');
 assert.equal(s.trace.at(-1).shift.trigger,'pager');
+assert.equal(s.trace.at(-1).shift.boards.length,7);
 assert.equal(s.trace.at(-1).shift.service,0);
 s.S.floor=6;s.S.fsp=1;s.S.fspBet=100;
 table.play();table.finish();

@@ -2,6 +2,7 @@
 // Symbols 0–3 are tools, 4 is the progressively upgraded equipment.
 const NightMath = (() => {
   const WILD = 5, SCATTER = 6;
+  const FREE_SPINS = 4, OVERLOAD_RATE = 1.1 / 12;
   const rates = [.08, .39, 2.18];
 
   // Cover every three-reel starting combination before choosing extra paths.
@@ -58,6 +59,19 @@ const NightMath = (() => {
     return evaluate(grid, unit, rank, bonus);
   }
 
+  function overload(rng, qualifyingVolume) {
+    // Lock the feature denomination to the accumulated cycle, including earlier shifts.
+    const unit = qualifyingVolume * OVERLOAD_RATE;
+    return Array.from({length: FREE_SPINS}, () => {
+      const initial = board(rng, unit, 3, true).grid;
+      const candidates = initial.flatMap((reel, index) => reel.includes(WILD) ? [index] : []);
+      // One natural jumper can energise an entire reel. Select uniformly when several land.
+      const expandedReel = candidates.length ? candidates[Math.floor(rng() * candidates.length)] : -1;
+      const grid = initial.map((reel, index) => index === expandedReel ? reel.map(() => WILD) : reel);
+      return {...evaluate(grid, unit, 3, true), initial, expandedReel};
+    });
+  }
+
   function shift(rng, stake, progress, volume, echo) {
     const frames = [];
     const unit = stake / 3;
@@ -75,10 +89,10 @@ const NightMath = (() => {
     const triggered = !echo && (paged || complete);
     const trigger = triggered ? (paged ? 'pager' : 'meter') : null;
     const safe = triggered ? Math.round(volume / 4) : 0;
-    if (triggered) frames.push(board(rng, volume / 12 * 5.5, 3, true));
+    if (triggered) frames.push(...overload(rng, volume));
     if (triggered || complete) { progress = 0; volume = 0; }
     const base = Math.round(frames.reduce((sum, frame) => sum + frame.value, 0));
     return {frames, progress, volume, trigger, safe, base};
   }
-  return {WILD, SCATTER, lines, rates, evaluate, shift, board};
+  return {WILD, SCATTER, FREE_SPINS, lines, rates, evaluate, shift, board};
 })();

@@ -79,20 +79,15 @@
       this.app.stage.addChild(this.group,this.effects);this.cells=new Map();
       this.anchor.classList.add('velvet-reel-anchor');this.anchor.append(this.canvas);this.grid.classList.add('velvet-engine-grid');
       this.resize=new ResizeObserver(()=>this.place());this.resize.observe(grid);this.resize.observe(this.anchor);this.place();
-      if(room==='slots'){
-        this.observer=new MutationObserver(records=>{
-          if(!records.some(r=>r.target===grid))return;
-          this.readNight(true);
-        });
-        this.observer.observe(grid,{childList:true});this.readNight(false);
-      }else this.readConstruct();
+      if(room==='slots')this.readNight('Ready',performance.now(),0);
+      else this.readConstruct();
     }
     place(){
       const grid=this.grid.getBoundingClientRect(),box=this.anchor.getBoundingClientRect();
       Object.assign(this.canvas.style,{left:(grid.left-box.left-this.anchor.clientLeft)+'px',
         top:(grid.top-box.top-this.anchor.clientTop)+'px',width:grid.width+'px',height:grid.height+'px'});
     }
-    readNight(moving){
+    readNight(stage,start,duration,expandedReel){
       const reels=[...this.grid.querySelectorAll(':scope > .ns-reel')];
       const marked=[],columns=reels.map((reel,x)=>[...reel.querySelectorAll(':scope > .ns-tile')].map((tile,y)=>{
         if(tile.classList.contains('ns-hit'))marked.push(x*6+y);
@@ -100,7 +95,7 @@
       }));
       const points=this.grid.querySelector('.ns-trace polyline')?.getAttribute('points')
         ?.trim().split(/\s+/).map(pair=>pair.split(',').map(Number));
-      this.frame({grid:columns,marked,points,stage:'Dispatch'},moving && !reduced() ? (typeof casinoOptions!=='undefined'&&casinoOptions.speed==='quick'?345:770) : 0);
+      this.frame({grid:columns,marked,points,stage,expandedReel},duration,start);
     }
     readConstruct(){
       const reels=[...this.grid.querySelectorAll('.construct-reel')],tiles=[],marked=[],converted=[],overrides=[];
@@ -116,19 +111,19 @@
       });
       this.frame({grid,tiles,marked,converted,overrides,stage:'Ready'},0);
     }
-    frame(data,duration){
+    frame(data,duration,start=performance.now()){
       if(!data.grid.length||!data.grid.every(col=>col.length))return;
       const used=new Set(),marked=new Set(data.marked||[]);
       for(const old of this.exiting||[])old.sprite.destroy();
       this.exiting=[];
       // The previous physical strip leaves the window as its replacement arrives.
       // This keeps the cabinet full even during a long staggered stop.
-      if(this.room==='slots'&&duration&&!reduced())for(const original of this.cells.values()){
+      if(this.room==='slots'&&data.stage==='Dispatch'&&duration&&!reduced())for(const original of this.cells.values()){
         const copy=new PIXI.Sprite(original.sprite.texture);
         copy.position.set(original.x+1,original.y+1);copy.width=original.w-2;copy.height=original.h-2;
         this.group.addChildAt(copy,0);this.exiting.push({sprite:copy,y:original.y,reel:original.reel});
       }
-      this.data=data;this.start=performance.now();this.duration=reduced()?0:duration;
+      this.data=data;this.start=start;this.duration=reduced()?0:duration;
       for(const [x,col] of data.grid.entries()){
         const width=WIDTH/data.grid.length,height=HEIGHT/col.length;
         for(const [y,id] of col.entries()){
@@ -138,7 +133,7 @@
           if(!cell){cell={sprite:new PIXI.Sprite(texture)};this.cells.set(key,cell);this.group.addChild(cell.sprite);}
           const motion=data.motion?.[x]?.[y],sprite=cell.sprite;
           const target=y*height;
-          const from=this.room==='slots'?target-HEIGHT:motion?motion.from/motion.fromRows*HEIGHT:
+          const from=data.stage==='Dispatch'?target-HEIGHT:motion?motion.from/motion.fromRows*HEIGHT:
             data.stage==='Spin'?target-HEIGHT:cell.y??target;
           Object.assign(cell,{x:x*width,y:target,w:width,h:height,from,reel:x,row:y,id,marked:marked.has(x*6+y)});
           sprite.texture=texture;sprite.width=width-2;sprite.height=height-2;
@@ -179,11 +174,12 @@
       }
       for(const cell of this.cells.values()){
         const {sprite,w,h,x,y,from,reel,row,marked}=cell;
-        const delay=ns?reel*.065:d.stage==='Spin'?reel*.025:0;
-        const p=Math.min(1,Math.max(0,(t-delay)/(1-delay)));
+        const delay=ns&&d.stage==='Dispatch'?reel*.08:d.stage==='Spin'?reel*.025:0;
+        const stop=ns&&d.stage==='Dispatch'?.68+reel*.08:1;
+        const p=Math.min(1,Math.max(0,(t-delay)/(stop-delay)));
         const eased=ns?1-Math.pow(1-p,3):p*p*(3-2*p);
         sprite.position.set(x+1,from+(y-from)*eased+1);sprite.alpha=1;
-        if(ns && p<1){
+        if(ns && d.stage==='Dispatch' && p<1){
           // A second strip fills the opening above the moving register.
           const top=sprite.y+HEIGHT;
           if(top<HEIGHT){fx.beginFill(0xd29c57,.22).drawRect(x+4,top+2,w-8,3).endFill();}
@@ -201,6 +197,11 @@
           }
         }
       }
+      if(ns&&d.stage==='Expand'&&d.expandedReel>=0&&t<1){
+        const width=WIDTH/d.grid.length,x=d.expandedReel*width;
+        fx.beginFill(0xffdd83,(1-t)*.36).drawRect(x,0,width,HEIGHT).endFill();
+        fx.lineStyle(5,0xffdd83,1-t).drawRect(x+3,3,width-6,HEIGHT-6).lineStyle(0);
+      }
       if(ns&&d.points?.length && t>.8){
         fx.lineStyle(3,0xffd17e,Math.min(1,(t-.8)*5));
         d.points.forEach(([x,y],i)=>i?fx.lineTo(x*WIDTH/100,y*HEIGHT/100):fx.moveTo(x*WIDTH/100,y*HEIGHT/100));
@@ -210,7 +211,7 @@
       if(t<1)this.raf=requestAnimationFrame(n=>this.draw(n));
     }
     destroy(){
-      cancelAnimationFrame(this.raf);this.resize.disconnect();this.observer?.disconnect();
+      cancelAnimationFrame(this.raf);this.resize.disconnect();
       this.grid.classList.remove('velvet-engine-grid');this.anchor.classList.remove('velvet-reel-anchor');
       this.app.destroy(true,{children:true,texture:false,baseTexture:false});
     }
@@ -223,6 +224,10 @@
     if(active){active.place();return;}
     try{active=new ReelView(room,grid);}
     catch(error){unsupported=true;grid.classList.remove('velvet-engine-grid');grid.parentElement.querySelector('.velvet-reel-canvas')?.remove();console.warn('Using accessible reel surface:',error.message);}
+  };
+  window.velvetNightFrame=(grid,stage,start,duration,expandedReel)=>{
+    if(active?.room!=='slots'||active.grid!==grid)return false;
+    active.readNight(stage,start,duration,expandedReel);return true;
   };
   window.velvetConstructFrame=(frame,duration)=>{
     if(active?.room==='construct' && active.grid.isConnected)active.frame(frame,duration);

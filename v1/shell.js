@@ -12,7 +12,7 @@ function velvetFilters(f,open){velvetFilter=f;velvetOpenOnly=open;render(true);}
 vaLobby=function(){
  const buttons=['All games',...Object.keys(velvetGroups)].map(f=>`<button aria-pressed="${f===velvetFilter}" onclick="velvetFilters('${f}',velvetOpenOnly)">${f}</button>`).join('');
  const cards=velvetRooms.filter(id=>(velvetFilter==='All games'||velvetGroups[velvetFilter].includes(id))&&(!velvetOpenOnly||!velvetLocked(id))).map(id=>`<button class="vault-tile" onclick="vaNavigate('${id}')"><img src="art/thumbs/${id}.webp" alt=""><strong>${NEON_TITLES[id]}</strong>${velvetLocked(id)?'<span aria-label="Locked">⚿ Locked</span>':''}</button>`).join('');
- return `<section class="vault-directory"><header><h1>Casino Home</h1>${velvetLastTable?`<button onclick="vaNavigate('${velvetLastTable}')">Return to ${NEON_TITLES[velvetLastTable]}</button>`:''}</header><div class="vault-filters">${buttons}<label><input type="checkbox" ${velvetOpenOnly?'checked':''} onchange="velvetFilters(velvetFilter,this.checked)"> Unlocked only</label></div><div class="vault-grid">${cards||'<p>No unlocked games in this category.</p>'}</div></section>`;
+ return `<section class="vault-directory"><header><h1>Casino Home</h1>${velvetLastTable?`<button onclick="vaNavigate('${velvetLastTable}')">Return to ${NEON_TITLES[velvetLastTable]}</button>`:''}</header><div class="vault-filters">${buttons}<label><input type="checkbox" ${velvetOpenOnly?'checked':''} onchange="velvetFilters(velvetFilter,this.checked)"> Unlocked only</label></div><p class="vault-route-progress">Route diversity · ${Math.min(S.v11Games?.length||0,3)}/3 tables · ${S.v11Variety?'Reward claimed':'+$500 and 1 turn'}</p><div class="vault-grid">${cards||'<p>No unlocked games in this category.</p>'}</div></section>`;
 };
 const velvetChat=[
  ['relay','guest_017 joined #ransom. Cashier access transferred.'],
@@ -62,6 +62,13 @@ render=function(...args){
  if(!$('#vault-full'))$('#urlbar').insertAdjacentHTML('beforeend','<button id="vault-full" title="Fullscreen" aria-label="Fullscreen" onclick="velvetFullscreen()">⛶</button>');
  $('#url').textContent='velvet.abyss/'+(route==='deck'?'home':route==='mines'?'cashier-tap':route);
  $('#neon-title strong').textContent='THE VELVET ABYSS — Online Casino (Hacked Feed) — '+(NEON_TITLES[route]||({menu:'Welcome',shop:'Black Market',bonus:'Glitch Circuit',over:'Run Report'})[route]||route);
+ if(game&&S&&(S.v11CallPending||V11_callOpen)){
+  const callNotice=document.createElement('p');
+  callNotice.className='vault-call-notice';callNotice.setAttribute('role','status');
+  callNotice.textContent='Answer the Syndicate call to continue.';
+  game.prepend(callNotice);
+  for(const control of game.querySelectorAll('button,select,input'))control.disabled=true;
+ }
  if(game){velvetLastTable=tab;stage.style.setProperty('--plate',`url("art/rooms/${tab}.webp")`);let header=game.querySelector('.vault-table-title');if(!header){header=document.createElement('h2');header.className='vault-table-title';header.textContent=NEON_TITLES[tab];game.prepend(header);}
  if(['bj','hilo'].includes(tab)){const surface=document.createElement('div');surface.className='vault-card-scene';header.after(surface);window.velvetCardStage?.(tab,surface);}
  const cash=game.querySelector('button[onclick="hiloCash()"]');if(cash&&HL)cash.textContent='Cash Out '+fmt(HL.bet*HL.m*(cart('deck')?1.25:1));

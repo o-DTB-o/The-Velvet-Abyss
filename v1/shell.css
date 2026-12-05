@@ -50,3 +50,7 @@
 #app #view .va-stage[data-g=slots] .vault-table-title,#app #view .va-stage[data-g=sicbo] .vault-table-title,#app #view .va-stage[data-g=baccarat] .vault-table-title,#app #view .va-stage[data-g=wheel] .vault-table-title,#app #view .va-stage[data-g=keno] .vault-table-title{display:none}
 #app #view .va-stage[data-g=mines] .va-ice:disabled{filter:none}
 @media(max-width:760px){#app #view .vault-card-scene .velvet-card-scene{width:100%}#app #view .construct-reels{height:clamp(180px,54vw,330px)}}
+.vault-route-progress{margin:0 0 9px;color:#bfe7c8;font:14px/1.4 monospace}
+.vault-call-notice{width:100%;margin:0;padding:8px 12px;background:#402329;color:#ffe1aa;border:1px solid #ba9062;font:600 15px/1.4 monospace}
+#view .ns-ringing .ns-cabinet{outline:2px solid #f5c974;box-shadow:0 0 22px #e3a53660}
+#view .ns-ringing [data-ns-stage]{color:#ffd980}
